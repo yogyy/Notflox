@@ -1,7 +1,8 @@
 {
   "git": {
     "deploymentEnabled": {
-      "next-14": false
+      "next-14": false,
+      "chore/phase-0-hygiene": false
     }
   }
 }
