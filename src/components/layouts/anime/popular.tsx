@@ -5,7 +5,7 @@ import "swiper/css/effect-fade";
 import { NextImage } from "@/components/next-image";
 import { imgUrl } from "~/constants/movie";
 import { Swiper, SwiperProps, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation, EffectFade } from "swiper";
+import { Autoplay, Navigation, EffectFade } from "swiper/modules";
 import { Movie } from "~/types/tmdb-type";
 import { cn } from "@/lib/utils";
 
@@ -13,11 +13,7 @@ interface PopularAnimeProps extends SwiperProps {
   anime: Movie[] | undefined;
 }
 
-export const PopularAnime = ({
-  anime,
-  className,
-  ...props
-}: PopularAnimeProps) => {
+export const PopularAnime = ({ anime, className, ...props }: PopularAnimeProps) => {
   return (
     <Swiper
       effect={"fade"}
@@ -39,7 +35,7 @@ export const PopularAnime = ({
                 priority
               />
               <div className="absolute bottom-0 h-auto w-full bg-red-600/80 pb-2">
-                <h1 className="flex items-center justify-center text-center text-base font-semibold tracking-wide text-white/90 md:text-xl lg:text-2xl ">
+                <h1 className="flex items-center justify-center text-center text-base font-semibold tracking-wide text-white/90 md:text-xl lg:text-2xl">
                   {tv.name || tv.title}
                 </h1>
               </div>

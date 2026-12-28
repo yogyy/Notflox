@@ -6,7 +6,7 @@ import { Movie } from "~/types/tmdb-type";
 import { cn } from "@/lib/utils";
 import { NextImage } from "../next-image";
 import { imgUrl } from "~/constants/movie";
-import { Autoplay, EffectFade } from "swiper";
+import { Autoplay, EffectFade } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { LoaderBlock } from "../loader/loader-block";
 
@@ -15,12 +15,7 @@ interface BannerProps extends React.HTMLAttributes<HTMLElement> {
   loading?: boolean;
 }
 
-export const Banner = ({
-  banner,
-  loading,
-  className,
-  ...props
-}: BannerProps) => {
+export const Banner = ({ banner, loading, className, ...props }: BannerProps) => {
   if (loading) return <LoaderBlock className="h-[56.25vw] bg-background" />;
   return (
     <section className={cn("relative", className)} {...props}>
@@ -45,31 +40,25 @@ export const Banner = ({
                 )}
               >
                 <NextImage
-                  src={`${imgUrl}/original${
-                    bann?.backdrop_path || bann?.poster_path
-                  }`}
+                  src={`${imgUrl}/original${bann?.backdrop_path || bann?.poster_path}`}
                   alt={`banner ${bann?.title || bann?.name}`}
                   className="bg-background"
                   priority
                 />
-                <div className="absolute bottom-0 h-3/4 w-full bg-gradient-to-b from-transparent to-background" />
+                <div className="absolute bottom-0 h-3/4 w-full bg-linear-to-b from-transparent to-background" />
               </div>
               <div className="absolute top-[50%] z-20 ml-4 hidden min-w-[300px] flex-col gap-3 drop-shadow-lg xs:flex md:ml-16 xl:top-[20%]">
                 <Link
                   className="w-fit"
-                  href={
-                    bann.release_date ? `/movie/${bann.id}` : `/tv/${bann.id}`
-                  }
+                  href={bann.release_date ? `/movie/${bann.id}` : `/tv/${bann.id}`}
                 >
                   <h1 className="text-2xl font-bold md:text-4xl xl:text-[2vw]">
                     {bann?.title || bann?.name || bann?.original_name}
                   </h1>
                 </Link>
-                <p className="text-shadow-md max-w-xs text-xs md:max-w-lg md:text-lg lg:max-w-2xl lg:text-2xl">
+                <p className="max-w-xs text-xs text-shadow-md md:max-w-lg md:text-lg lg:max-w-2xl lg:text-2xl">
                   <LongText
-                    href={
-                      bann.release_date ? `/movie/${bann.id}` : `/tv/${bann.id}`
-                    }
+                    href={bann.release_date ? `/movie/${bann.id}` : `/tv/${bann.id}`}
                     text={bann?.overview}
                     maxLength={120}
                   />

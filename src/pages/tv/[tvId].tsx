@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { useAtom } from "jotai";
 import { Movie } from "~/types/tmdb-type";
 import dynamic from "next/dynamic";
 import { AxiosError } from "axios";
@@ -9,7 +8,7 @@ import { NextImage } from "@/components/next-image";
 import { imageOg, imgUrl } from "~/constants/movie";
 import RootLayout from "@/components/layouts/layout";
 import { ShowDetails } from "@/components/layouts/show-details";
-import { changeMovieState, modalState } from "~/atoms/jotaiAtoms";
+import { useModalStore } from "@/store/modal-store";
 import { SimilarShow } from "@/components/layouts/similar-show";
 
 const DynamicModalVideo = dynamic(() => import("@/components/layouts/modal-video"), {
@@ -17,8 +16,9 @@ const DynamicModalVideo = dynamic(() => import("@/components/layouts/modal-video
 });
 
 export default function TvDetails({ tv }: { tv: Movie }) {
-  const [, setCurrentMovie] = useAtom(changeMovieState);
-  const [showModal, setShowModal] = useAtom(modalState);
+  const showModal = useModalStore((state) => state.showModal);
+  const setShowModal = useModalStore((state) => state.setShowModal);
+  const setMovie = useModalStore((state) => state.setMovie);
 
   useEffect(() => {
     setShowModal(false);
@@ -26,14 +26,14 @@ export default function TvDetails({ tv }: { tv: Movie }) {
   }, [tv.id]);
 
   function playTrailer() {
-    setCurrentMovie(tv);
+    setMovie(tv);
     setShowModal(true);
   }
 
   return (
     <div key={tv.id} className="bg-background/60">
       <div className="relative flex aspect-video w-full items-center justify-center object-cover brightness-50 sm:h-[56.25vw]">
-        <span className="absolute left-[20%] top-[14%] z-10 hidden cursor-default select-none font-mono text-xl sm:block md:text-[2vw]">
+        <span className="absolute top-[14%] left-[20%] z-10 hidden cursor-default font-mono text-xl select-none sm:block md:text-[2vw]">
           {tv.tagline}
         </span>
         {tv.backdrop_path !== null || tv.poster_path !== null ? (
@@ -50,7 +50,7 @@ export default function TvDetails({ tv }: { tv: Movie }) {
             </p>
           </div>
         )}
-        <div className="absolute bottom-0 h-full w-full bg-gradient-to-b from-transparent to-background" />
+        <div className="absolute bottom-0 h-full w-full bg-linear-to-b from-transparent to-background" />
       </div>
       <ShowDetails show={tv} playFunc={playTrailer} />
       <div className="relative mx-auto max-w-7xl space-y-8">

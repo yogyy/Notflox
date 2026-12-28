@@ -32,7 +32,7 @@ const AnimePage = () => {
   );
 };
 
-AnimePage.getLayout = function getLayout(page: ReactElement) {
+AnimePage.getLayout = function getLayout(page: ReactElement<any>) {
   return (
     <RootLayout
       title="Anime"

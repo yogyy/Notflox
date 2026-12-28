@@ -4,21 +4,19 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useAtom } from "jotai";
-import { atomWithStorage } from "jotai/utils";
+import { useNotificationStore } from "@/store/notification-store";
 import { BellIcon } from "./icons/general";
 
-const notif = atomWithStorage<boolean>("notif", false);
-
 export const Notifications = () => {
-  const [clicked, setClicked] = useAtom(notif);
+  const clicked = useNotificationStore((state) => state.clicked);
+  const setClicked = useNotificationStore((state) => state.setClicked);
 
   return (
     <TooltipProvider delayDuration={200}>
       <Tooltip>
         <TooltipTrigger
           onClick={() => setClicked(true)}
-          className="group relative inline-flex items-center rounded-full p-1 text-base font-medium hover:text-opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+          className="group relative inline-flex items-center rounded-full p-1 text-base font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
         >
           <span className="sr-only">notification</span>
           <BellIcon className="h-6 w-6 text-gray-300" />
@@ -26,7 +24,7 @@ export const Notifications = () => {
             className={
               clicked
                 ? ""
-                : "absolute right-1 top-1 h-[7px] w-[7px] animate-pulse rounded-full bg-red-700"
+                : "absolute top-1 right-1 h-[7px] w-[7px] animate-pulse rounded-full bg-red-700"
             }
           />
         </TooltipTrigger>

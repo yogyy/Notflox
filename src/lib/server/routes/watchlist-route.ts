@@ -24,7 +24,7 @@ const watchlistRoutes = new Hono<{
       });
 
       return c.json({ watchlist: userWatchlists });
-    } catch (error) {
+    } catch {
       return c.json({ error: "Internal server error" }, 500);
     }
   })
@@ -42,7 +42,7 @@ const watchlistRoutes = new Hono<{
       });
 
       return c.json({ in_list: Boolean(inList) }, 200);
-    } catch (err) {
+    } catch {
       return c.json({ error: "Internal server error" }, 500);
     }
   })

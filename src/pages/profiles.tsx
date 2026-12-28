@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { useAtom } from "jotai";
-import { nonUser } from "~/atoms/jotaiAtoms";
+import { DEFAULT_USER_IMAGE } from "@/constants/user";
 import RootLayout from "@/components/layouts/layout";
 import { ReactElement } from "react";
 import { authClient } from "@/lib/auth-client";
@@ -12,13 +11,12 @@ import { UserWatchlist } from "@/components/user-watchlist";
 const Profiles = () => {
   const { data: session } = authClient.useSession();
   const user = session?.user;
-  const [userPic] = useAtom(nonUser);
 
-  const { data, isLoading } = useQuery<{ watchlist: Watchlist[] }>(
-    ["watchlist", user?.id],
-    () => fetch("/api/watchlist").then((res) => res.json()),
-    { enabled: !!user },
-  );
+  const { data, isLoading } = useQuery<{ watchlist: Watchlist[] }>({
+    queryKey: ["watchlist", user?.id],
+    queryFn: () => fetch("/api/watchlist").then((res) => res.json()),
+    enabled: !!user,
+  });
 
   return (
     <div className="relative z-[2] mx-auto mt-5 max-w-7xl space-y-7 pb-16 sm:mt-16">
@@ -29,15 +27,15 @@ const Profiles = () => {
           href="/"
           className="group mx-auto mt-10 w-fit flex-col overflow-hidden rounded-lg ring-2 ring-transparent transition duration-300 ease-out hover:ring-gray-200"
         >
-          <div className="relative flex flex-col items-center justify-center overflow-hidden  border border-transparent group-hover:cursor-pointer">
+          <div className="relative flex flex-col items-center justify-center overflow-hidden border border-transparent group-hover:cursor-pointer">
             <Image
               width={170}
               height={170}
               unoptimized
               draggable={false}
               className="w-32 md:w-44"
-              src={user?.image || userPic}
-              alt={`${user?.name}'s picture` || "user"}
+              src={user?.image || DEFAULT_USER_IMAGE}
+              alt={user?.name ? `${user.name}'s picture` : "user"}
               priority
             />
           </div>
@@ -67,7 +65,7 @@ const Profiles = () => {
   );
 };
 
-Profiles.getLayout = function getLayout(page: ReactElement) {
+Profiles.getLayout = function getLayout(page: ReactElement<any>) {
   return (
     <RootLayout title="Profile" footer={false}>
       {page}

@@ -1,9 +1,6 @@
 import req from "@/utils/request";
 import RootLayout from "@/components/layouts/layout";
-import {
-  SwiperLanscape,
-  SwiperPotrait,
-} from "@/components/layouts/swiper-show";
+import { SwiperLanscape, SwiperPotrait } from "@/components/layouts/swiper-show";
 import { useCustomQuery } from "@/hooks/use-custom-query";
 import { Banner } from "@/components/layouts/banner";
 import { ReactElement } from "react";
@@ -49,7 +46,7 @@ const Movies = () => {
   );
 };
 
-Movies.getLayout = function getLayout(page: ReactElement) {
+Movies.getLayout = function getLayout(page: ReactElement<any>) {
   return <RootLayout title="Movies">{page}</RootLayout>;
 };
 

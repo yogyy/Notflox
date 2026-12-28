@@ -1,15 +1,15 @@
 import { Button } from "@/components/ui/button";
-import { providerState } from "~/atoms/auth-atoms";
-import { useAtom } from "jotai";
+import { useAuthStore } from "@/store/auth-store";
 import { authClient } from "@/lib/auth-client";
 import { Spinner } from "../icons/spinner";
 import { Github, Google } from "../icons/logo";
 
 export const Social = ({ disabled }: { disabled: boolean }) => {
-  const [provider, setProvider] = useAtom(providerState);
-  const socialSignIn = async (provider: "google" | "github") => {
+  const provider = useAuthStore((s) => s.provider);
+  const setProvider = useAuthStore((s) => s.setProvider);
+  const socialSignIn = async (providerType: "google" | "github") => {
     const data = await authClient.signIn.social({
-      provider,
+      provider: providerType,
       callbackURL: "/profiles",
       fetchOptions: {
         onSuccess: () => setProvider(null),

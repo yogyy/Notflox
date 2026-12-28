@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { useAtom } from "jotai";
 import { Movie } from "~/types/tmdb-type";
 import { AxiosError } from "axios";
 import dynamic from "next/dynamic";
@@ -10,15 +9,16 @@ import { imgUrl, imageOg } from "~/constants/movie";
 import RootLayout from "@/components/layouts/layout";
 import { SimilarShow } from "@/components/layouts/similar-show";
 import { ShowDetails } from "@/components/layouts/show-details";
-import { changeMovieState, modalState } from "~/atoms/jotaiAtoms";
+import { useModalStore } from "@/store/modal-store";
 
 const DynamicModalVideo = dynamic(() => import("@/components/layouts/modal-video"), {
   ssr: false,
 });
 
 export default function MovieDetails({ movie }: { movie: Movie }) {
-  const [, setCurrentMovie] = useAtom(changeMovieState);
-  const [showModal, setShowModal] = useAtom(modalState);
+  const showModal = useModalStore((state) => state.showModal);
+  const setShowModal = useModalStore((state) => state.setShowModal);
+  const setMovie = useModalStore((state) => state.setMovie);
 
   useEffect(() => {
     setShowModal(false);
@@ -26,14 +26,14 @@ export default function MovieDetails({ movie }: { movie: Movie }) {
   }, [movie.id]);
 
   function playTrailer() {
-    setCurrentMovie(movie);
+    setMovie(movie);
     setShowModal(true);
   }
 
   return (
     <div key={movie.id} className="bg-background/70">
       <div className="relative flex aspect-video w-full items-center justify-center object-cover brightness-50 sm:h-[56.25vw]">
-        <span className="absolute left-[20%] top-[14%] z-10 hidden cursor-default select-none font-mono text-xl sm:block md:text-[2vw]">
+        <span className="absolute top-[14%] left-[20%] z-10 hidden cursor-default font-mono text-xl select-none sm:block md:text-[2vw]">
           {movie.tagline}
         </span>
         {movie.backdrop_path !== null || movie.poster_path !== null ? (
@@ -50,7 +50,7 @@ export default function MovieDetails({ movie }: { movie: Movie }) {
             </p>
           </div>
         )}
-        <div className="absolute bottom-0 h-full w-full bg-gradient-to-b from-transparent to-background" />
+        <div className="absolute bottom-0 h-full w-full bg-linear-to-b from-transparent to-background" />
       </div>
       <ShowDetails show={movie} playFunc={playTrailer} />
       <div className="relative mx-auto max-w-7xl space-y-8">

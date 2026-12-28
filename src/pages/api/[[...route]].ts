@@ -1,7 +1,7 @@
 import { PageConfig } from "next";
-import { handle } from "@hono/node-server/vercel";
+import { getRequestListener } from "@hono/node-server";
 import app from "@/lib/server/routes";
 
 export const config: PageConfig = { api: { bodyParser: false } };
 
-export default handle(app);
+export default getRequestListener(app.fetch);

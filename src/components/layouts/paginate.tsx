@@ -31,16 +31,13 @@ export const Paginate = ({
     pages.push(i);
   }
   const rangeStart = Math.max(1, currentPage - 1);
-  const rangeEnd = Math.min(
-    currentPage + (currentPage === 1 ? +2 : +1),
-    pages.length,
-  );
+  const rangeEnd = Math.min(currentPage + (currentPage === 1 ? +2 : +1), pages.length);
   const visiblePages = pages.slice(rangeStart - 1, rangeEnd);
 
   return (
     <Pagination
       className={cn(
-        "mt-2 w-full scale-90 overflow-hidden overflow-x-scroll pb-2 scrollbar-hide md:scale-100",
+        "mt-2 scrollbar-hide w-full scale-90 overflow-hidden overflow-x-scroll pb-2 md:scale-100",
         className,
       )}
       {...props}
@@ -55,7 +52,7 @@ export const Paginate = ({
                 : "focus-visible:ring-primary",
             )}
             onClick={() => {
-              currentPage > 1 && setCurrentPage(currentPage - 1);
+              if (currentPage > 1) setCurrentPage(currentPage - 1);
             }}
           />
         </PaginationItem>
@@ -83,7 +80,7 @@ export const Paginate = ({
                 : "focus-visible:ring-primary",
             )}
             onClick={() => {
-              currentPage < pages.length && setCurrentPage(currentPage + 1);
+              if (currentPage < pages.length) setCurrentPage(currentPage + 1);
             }}
           />
         </PaginationItem>

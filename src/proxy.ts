@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const sessionCookie = getSessionCookie(req, {
     cookiePrefix: "notflox-app",
   });

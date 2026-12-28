@@ -14,9 +14,9 @@ const SearchPage = () => {
   const debouncedQuery = useDebounce<string>(query || "", 700);
   const { data: session } = authClient.useSession();
 
-  const { data, isLoading } = useQuery(
-    [debouncedQuery],
-    () =>
+  const { data, isLoading } = useQuery({
+    queryKey: [debouncedQuery],
+    queryFn: () =>
       fetcher<MovieResponse>(`${baseUrl}/search/multi?query=${query}`).then((res) =>
         res.results.filter(
           (result: Movie) =>
@@ -24,8 +24,8 @@ const SearchPage = () => {
             result.release_date !== "",
         ),
       ),
-    { enabled: !!query && query.length >= 3 && !!session },
-  );
+    enabled: !!query && query.length >= 3 && !!session,
+  });
 
   return (
     <RootLayout
@@ -48,8 +48,8 @@ const SearchPage = () => {
             <div className="w-full">
               {query && query.length >= 3 && isLoading && (
                 <ul className="relative grid grid-cols-2 gap-y-[4vw] sm:grid-cols-3 lg:grid-cols-4">
-                  {[...Array(12)].map((_, index) => (
-                    <li key={index} className="relative w-full  px-[.2vw]">
+                  {[...Array(12)].map((_item, index) => (
+                    <li key={index} className="relative w-full px-[.2vw]">
                       <div className="aspect-video min-h-16 w-full animate-pulse rounded bg-zinc-800"></div>
                       <p className="mx-0.5 mt-0.5 h-4 w-1/2 bg-foreground/70"></p>
                     </li>
@@ -57,7 +57,7 @@ const SearchPage = () => {
                 </ul>
               )}
               {data?.length === 0 ? (
-                <div className="italic text-primary/70">
+                <div className="text-primary/70 italic">
                   No result found for&nbsp;
                   <span className="text-white">{query}</span>
                 </div>

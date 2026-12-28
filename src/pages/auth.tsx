@@ -24,9 +24,9 @@ const Auth = () => {
           priority
         />
         <div className="relative flex h-svh w-full justify-center bg-black pt-20 max-[400px]:justify-start sm:items-center sm:pt-0 md:bg-black/70">
-          <div className="fixed left-0 top-0 w-full py-6 sm:px-8">
-            <div className=" m-auto xl:max-w-[calc(83.3333%-6rem)]">
-              <div className="ml-4 mt-2">
+          <div className="fixed top-0 left-0 w-full py-6 sm:px-8">
+            <div className="m-auto xl:max-w-[calc(83.3333%-6rem)]">
+              <div className="mt-2 ml-4">
                 <Netflix className="h-6 w-20 md:h-10 md:w-32" />
               </div>
             </div>

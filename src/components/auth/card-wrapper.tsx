@@ -1,15 +1,10 @@
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from "@/components/ui/card";
-import { useAtom } from "jotai";
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { authState } from "~/atoms/auth-atoms";
+import { useAuthStore } from "@/store/auth-store";
 
 export const CardWrapper = ({ children }: { children: React.ReactNode }) => {
-  const [state, setState] = useAtom(authState);
+  const state = useAuthStore((s) => s.state);
+  const setState = useAuthStore((s) => s.setState);
 
   return (
     <Card className="w-full max-w-[450px] rounded border-none bg-black/90 p-0 px-4 pb-4 text-white shadow-md max-[400px]:w-screen sm:px-16 sm:py-12">

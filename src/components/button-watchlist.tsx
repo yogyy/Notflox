@@ -20,14 +20,16 @@ export const ButtonWatchlists = (props: Props) => {
   const showType = pathname.split("/")[1];
   const key = `${showType}/${props.showId}`;
 
-  const { data, isLoading: loadingQuery } = useQuery<{ in_list: boolean }>(
-    ["watchlist", key],
-    () => fetch(`/api/watchlist/${key}`).then((res) => res.json()),
-  );
-  const { mutate, isLoading: loadingMutate } = useMutation({
-    onSuccess: (data) => {
+  const { data, isLoading: loadingQuery } = useQuery<{ in_list: boolean }>({
+    queryKey: ["watchlist", key],
+    queryFn: () => fetch(`/api/watchlist/${key}`).then((res) => res.json()),
+  });
+  const { mutate, isPending: loadingMutate } = useMutation<{
+    message?: string;
+  }>({
+    onSuccess: (result) => {
       queryClient.invalidateQueries({ queryKey: ["watchlist", key] });
-      toast(data?.message, {
+      toast(result?.message, {
         classNames: { toast: "!bg-background/80 !justify-center" },
         position: "top-center",
       });

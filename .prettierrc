@@ -1,5 +1,0 @@
-{
-  "plugins": ["prettier-plugin-tailwindcss"],
-  "tabWidth": 2,
-  "printWidth": 90
-}

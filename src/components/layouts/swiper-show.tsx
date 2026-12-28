@@ -1,7 +1,7 @@
 import "swiper/css";
 import "swiper/css/free-mode";
 import { Movie } from "~/types/tmdb-type";
-import { FreeMode } from "swiper";
+import { FreeMode } from "swiper/modules";
 import { cn } from "@/lib/utils";
 import { HTMLAttributes } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -17,13 +17,7 @@ interface Props extends HTMLAttributes<HTMLDivElement> {
   type: SwiperType;
 }
 
-export function SwiperPotrait({
-  title,
-  movies,
-  className,
-  loading,
-  type,
-}: Props) {
+export function SwiperPotrait({ title, movies, className, loading, type }: Props) {
   if (loading) return <SwiperLoading variant="portrait" />;
 
   return (
@@ -70,13 +64,7 @@ export function SwiperPotrait({
   );
 }
 
-export function SwiperLanscape({
-  title,
-  movies,
-  className,
-  loading,
-  type,
-}: Props) {
+export function SwiperLanscape({ title, movies, className, loading, type }: Props) {
   if (loading) return <SwiperLoading variant="landscape" />;
 
   return (
