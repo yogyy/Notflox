@@ -3,7 +3,6 @@ import "@/styles/globals.css";
 import "@/styles/nprogress.css";
 import { Router } from "next/router";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { Provider as JotaiProvider } from "jotai";
 import { type AppProps } from "next/app";
 import { Toaster } from "sonner";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -33,7 +32,7 @@ const queryClient = new QueryClient({
 });
 
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
-  getLayout?: (page: ReactElement) => ReactNode;
+  getLayout?: (page: ReactElement<any>) => ReactNode;
 };
 
 type AppPropsWithLayout = AppProps & {
@@ -45,13 +44,11 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   const component = getLayout(<Component {...pageProps} />);
   return (
     <QueryClientProvider client={queryClient}>
-      <JotaiProvider>
-        {process.env.NODE_ENV === "development" && (
-          <ReactQueryDevtools initialIsOpen={false} />
-        )}
-        <NuqsAdapter>{component}</NuqsAdapter>
-        <Toaster theme="dark" />
-      </JotaiProvider>
+      {process.env.NODE_ENV === "development" && (
+        <ReactQueryDevtools initialIsOpen={false} />
+      )}
+      <NuqsAdapter>{component}</NuqsAdapter>
+      <Toaster theme="dark" />
     </QueryClientProvider>
   );
 }

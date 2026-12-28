@@ -19,11 +19,7 @@ const RootLayout = ({
 }: LayoutProps) => {
   return (
     <>
-      <HeadMetaData
-        metaDescription={description}
-        ogImageUrl={image}
-        title={title}
-      />
+      <HeadMetaData metaDescription={description} ogImageUrl={image} title={title} />
       <Header />
       <div className="bg-pattern fixed -z-10 h-svh w-svw" />
       <main className="min-h-svh">{children}</main>

@@ -9,11 +9,7 @@ interface ModalVidDetailsProps {
   loading: boolean;
 }
 
-export const ModalVidDetails = ({
-  movie,
-  closeModal,
-  loading,
-}: ModalVidDetailsProps) => {
+export const ModalVidDetails = ({ movie, closeModal, loading }: ModalVidDetailsProps) => {
   return (
     <div className="flex space-x-16 rounded-b-md px-8 py-8">
       {loading ? (
@@ -64,10 +60,9 @@ export const ModalVidDetails = ({
               {movie?.overview}{" "}
               {!movie?.overview && (
                 <>
-                  <span className="text-red-500">overview not avaiable.</span>{" "}
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                  Cumque at illo vero eius doloremque, ut magnam nobis minima,
-                  officia odit quia?
+                  <span className="text-red-500">overview not avaiable.</span> Lorem ipsum
+                  dolor sit amet consectetur adipisicing elit. Cumque at illo vero eius
+                  doloremque, ut magnam nobis minima, officia odit quia?
                 </>
               )}
             </p>

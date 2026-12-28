@@ -1,8 +1,5 @@
 import req from "@/utils/request";
-import {
-  SwiperLanscape,
-  SwiperPotrait,
-} from "@/components/layouts/swiper-show";
+import { SwiperLanscape, SwiperPotrait } from "@/components/layouts/swiper-show";
 import { useCustomQuery } from "@/hooks/use-custom-query";
 import { Banner } from "@/components/layouts/banner";
 import RootLayout from "@/components/layouts/layout";
@@ -49,7 +46,7 @@ const Tv = () => {
   );
 };
 
-Tv.getLayout = function getLayout(page: ReactElement) {
+Tv.getLayout = function getLayout(page: ReactElement<any>) {
   return <RootLayout title="TV Show">{page}</RootLayout>;
 };
 

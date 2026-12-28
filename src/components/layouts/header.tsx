@@ -34,7 +34,7 @@ export const Header = () => {
       >
         <div
           className={cn(
-            "mx-auto flex h-16 w-full min-w-fit max-w-7xl flex-row items-center justify-between sm:px-5",
+            "mx-auto flex h-16 w-full max-w-7xl min-w-fit flex-row items-center justify-between sm:px-5",
           )}
         >
           <div className="flex items-center justify-center">

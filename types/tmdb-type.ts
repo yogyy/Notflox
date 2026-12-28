@@ -30,7 +30,7 @@ interface Movie {
   tagline: string;
   production_companies: ProductionCompany[];
   title: string;
-  media_type: 'movie' | 'tv';
+  media_type: "movie" | "tv";
   release_date?: string;
   first_air_date?: string | undefined;
   last_air_date?: string | undefined;
@@ -67,13 +67,13 @@ type VideoInfo = {
 };
 
 type TypeTrailer =
-  | 'Bloopers'
-  | 'Featurette'
-  | 'Behind the Scenes'
-  | 'Clip'
-  | 'Trailer'
-  | 'Teaser'
-  | 'Opening Credits';
+  | "Bloopers"
+  | "Featurette"
+  | "Behind the Scenes"
+  | "Clip"
+  | "Trailer"
+  | "Teaser"
+  | "Opening Credits";
 
 interface Anime {
   episodeNum?: string;

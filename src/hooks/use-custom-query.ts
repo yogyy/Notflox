@@ -5,13 +5,11 @@ import { QueryKey, useQuery, UseQueryOptions } from "@tanstack/react-query";
 export function useCustomQuery(
   queryKey: QueryKey,
   url: string,
-  options?: UseQueryOptions<Movie[], Error>,
+  options?: Omit<UseQueryOptions<Movie[], Error>, "queryKey" | "queryFn">,
 ) {
-  return useQuery<Movie[], Error>(
+  return useQuery<Movie[], Error>({
     queryKey,
-    async () => await fetcher<MovieResponse>(url).then((res) => res.results),
-    {
-      ...options,
-    },
-  );
+    queryFn: async () => await fetcher<MovieResponse>(url).then((res) => res.results),
+    ...options,
+  });
 }

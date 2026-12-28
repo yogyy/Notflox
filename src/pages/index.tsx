@@ -1,23 +1,19 @@
-import { useAtom } from "jotai";
 import req from "@/utils/request";
 import { ReactElement, useEffect } from "react";
 import dynamic from "next/dynamic";
-import {
-  SwiperLanscape,
-  SwiperPotrait,
-} from "@/components/layouts/swiper-show";
+import { SwiperLanscape, SwiperPotrait } from "@/components/layouts/swiper-show";
 import { useCustomQuery } from "@/hooks/use-custom-query";
-import { modalState } from "~/atoms/jotaiAtoms";
+import { useModalStore } from "@/store/modal-store";
 import { Banner } from "@/components/layouts/banner";
 import RootLayout from "@/components/layouts/layout";
 
-const LazyModalVideo = dynamic(
-  () => import("@/components/layouts/modal-video"),
-  { ssr: false },
-);
+const LazyModalVideo = dynamic(() => import("@/components/layouts/modal-video"), {
+  ssr: false,
+});
 
 const HomePage = () => {
-  const [showModal, setShowModal] = useAtom(modalState);
+  const showModal = useModalStore((state) => state.showModal);
+  const setShowModal = useModalStore((state) => state.setShowModal);
 
   useEffect(() => {
     setShowModal(false);
@@ -44,9 +40,7 @@ const HomePage = () => {
   return (
     <>
       <Banner
-        loading={
-          loadingTrending || loadingToprated || loadingAirtdy || loadingPopular
-        }
+        loading={loadingTrending || loadingToprated || loadingAirtdy || loadingPopular}
         banner={trendingNetflix?.slice(0, 5)}
       />
       <section className="relative z-[2] mx-auto mt-5 max-w-7xl space-y-7 pb-16 md:mt-10 xl:-mt-64">
@@ -80,7 +74,7 @@ const HomePage = () => {
   );
 };
 
-HomePage.getLayout = function getLayout(page: ReactElement) {
+HomePage.getLayout = function getLayout(page: ReactElement<any>) {
   return <RootLayout title="Home">{page}</RootLayout>;
 };
 export default HomePage;

@@ -29,11 +29,14 @@ export const SimilarShow = ({ showId, type, genres }: SimilarProps) => {
   const firstPostIndex = lastPostIndex - 4;
   const genreIds = genres.map((i) => i.id).join();
 
-  const { data, isLoading, error } = useQuery([`similar-${type}`, showId], () =>
-    fetcher<MovieResponse>(`${baseUrl}/discover/${type}?with_genres=${genreIds}`),
-  );
+  const { data, isLoading, error } = useQuery({
+    queryKey: [`similar-${type}`, showId],
+    queryFn: () =>
+      fetcher<MovieResponse>(`${baseUrl}/discover/${type}?with_genres=${genreIds}`),
+  });
 
   useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
     setCurrentPage(1);
   }, [showId, type]);
 
@@ -94,7 +97,7 @@ export const SimilarShow = ({ showId, type, genres }: SimilarProps) => {
                     <ImageNotFound />
                   )}
                 </Link>
-                <p className="max-h-[150px] flex-1 overflow-y-scroll text-balance text-sm text-gray-400 scrollbar-hide md:max-h-[249px]">
+                <p className="scrollbar-hide max-h-[150px] flex-1 overflow-y-scroll text-sm text-balance text-gray-400 md:max-h-[249px]">
                   {show.overview} <br />
                 </p>
               </div>
@@ -102,7 +105,7 @@ export const SimilarShow = ({ showId, type, genres }: SimilarProps) => {
           ))}
         </div>
       </div>
-      <Pagination className="mt-2 w-full scale-90 overflow-hidden overflow-x-scroll pb-2 pt-1 scrollbar-hide md:scale-100">
+      <Pagination className="mt-2 scrollbar-hide w-full scale-90 overflow-hidden overflow-x-scroll pt-1 pb-2 md:scale-100">
         <PaginationContent>
           <PaginationItem>
             <PaginationPrevious
@@ -134,13 +137,13 @@ export const SimilarShow = ({ showId, type, genres }: SimilarProps) => {
           <PaginationItem>
             <PaginationNext
               className={
-                currentPage < 5 && !isLoading && data.total_pages > 5
+                currentPage < 5 && !isLoading && (data?.total_pages ?? 0) > 5
                   ? "focus-visible:ring-primary"
                   : "pointer-events-none opacity-50 focus-visible:ring-0"
               }
               href="#similar-show"
               onClick={() => {
-                if (currentPage < 5 && !isLoading && data.total_pages > 5) {
+                if (currentPage < 5 && !isLoading && (data?.total_pages ?? 0) > 5) {
                   setCurrentPage((prev) => prev + 1);
                 }
               }}

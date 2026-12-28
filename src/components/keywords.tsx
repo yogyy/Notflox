@@ -19,11 +19,13 @@ interface Response {
 }
 
 export const Keywords = ({ showId, type }: KeywordProps) => {
-  const { data, isLoading } = useQuery([`keywords-${type}`, showId], () =>
-    fetcher<Response>(`${baseUrl}/${type}/${showId}/keywords`).then(
-      (res) => res.results || res.keywords,
-    ),
-  );
+  const { data, isLoading } = useQuery({
+    queryKey: [`keywords-${type}`, showId],
+    queryFn: () =>
+      fetcher<Response>(`${baseUrl}/${type}/${showId}/keywords`).then(
+        (res) => res.results || res.keywords,
+      ),
+  });
 
   return (
     <div className="mt-5 flex flex-wrap items-center px-3 py-2 xl:mb-52">
@@ -32,7 +34,7 @@ export const Keywords = ({ showId, type }: KeywordProps) => {
         [...Array(12)].map((_, index) => (
           <p
             key={index}
-            className="relative m-1 h-5 w-20 animate-pulse bg-white/5 text-opacity-0 first:ml-0 md:h-6"
+            className="relative m-1 h-5 w-20 animate-pulse bg-white/5 text-transparent first:ml-0 md:h-6"
             aria-label="keyword loading"
           ></p>
         ))}

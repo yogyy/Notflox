@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ImageNotFound, NextImage } from "@/components/next-image";
 import { MovieResponse } from "~/types/tmdb-type";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { baseUrl, imgUrl } from "~/constants/movie";
 import { AiringAnimeSkeleton } from "@/components/loader/skeleton";
 import { cn, fetcher } from "@/lib/utils";
@@ -31,11 +31,11 @@ export const AiringAnime = ({ className, ...props }: AiringProps) => {
   const { data, isLoading, isPlaceholderData } = useQuery({
     queryKey: ["anime-airing", page],
     queryFn: () => fetchAiringAnime(page),
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
   });
 
   useEffect(() => {
-    if (!isPlaceholderData && data?.page! < data?.total_pages!) {
+    if (!isPlaceholderData && (data?.page ?? 0) < (data?.total_pages ?? 0)) {
       queryClient.prefetchQuery({
         queryKey: ["anime-airing", page],
         queryFn: () => fetchAiringAnime(page),
@@ -88,7 +88,7 @@ export const AiringAnime = ({ className, ...props }: AiringProps) => {
       )}
       <Pagination
         className={cn(
-          "mt-2 w-full scale-90 overflow-hidden overflow-x-scroll pb-2 pt-1 scrollbar-hide md:scale-100",
+          "mt-2 scrollbar-hide w-full scale-90 overflow-hidden overflow-x-scroll pt-1 pb-2 md:scale-100",
           className,
         )}
         {...props}

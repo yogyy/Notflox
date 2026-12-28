@@ -9,7 +9,7 @@ interface WatchlistProps {
 export const UserWatchlist = ({ data }: WatchlistProps) => {
   if (data.length === 0) {
     return (
-      <p className="italic text-foreground/80">
+      <p className="text-foreground/80 italic">
         Your watchlist is currently empty. Start adding your favorite shows!
       </p>
     );

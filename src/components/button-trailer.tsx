@@ -3,8 +3,7 @@ import { cn } from "@/lib/utils";
 import { PlayIcon } from "./icons/general";
 import { buttonVariants } from "./ui/button";
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
 export const ButtonTrailer = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, ...props }, ref) => {
     return (

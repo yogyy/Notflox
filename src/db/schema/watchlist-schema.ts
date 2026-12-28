@@ -1,9 +1,4 @@
-import {
-  timestamp,
-  pgTableCreator,
-  varchar,
-  unique,
-} from "drizzle-orm/pg-core";
+import { timestamp, pgTableCreator, varchar, unique } from "drizzle-orm/pg-core";
 import { user } from "./auth-schema";
 import { relations } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -30,9 +25,7 @@ export const watchlist = pgTable(
     createdAt: timestamp("created_at").defaultNow(),
     releaseDate: timestamp("release_date", { mode: "string" }).notNull(),
   },
-  (table) => [
-    unique("unique_watchlist").on(table.mediaType, table.showId, table.userId),
-  ],
+  (table) => [unique("unique_watchlist").on(table.mediaType, table.showId, table.userId)],
 );
 
 export const watchlistRelation = relations(watchlist, ({ one }) => ({

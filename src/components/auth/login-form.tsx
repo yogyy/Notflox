@@ -14,8 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { FormError } from "./form-error";
 import { useRouter } from "next/router";
-import { authState, providerState } from "~/atoms/auth-atoms";
-import { useAtom, useAtomValue } from "jotai";
+import { useAuthStore } from "@/store/auth-store";
 import { Spinner } from "../icons/spinner";
 import { cn } from "@/lib/utils";
 import { Social } from "./social-auth";
@@ -23,8 +22,9 @@ import { authClient } from "@/lib/auth-client";
 
 export const LoginForm = () => {
   const router = useRouter();
-  const [state, setState] = useAtom(authState);
-  const providerLogin = useAtomValue(providerState);
+  const state = useAuthStore((s) => s.state);
+  const setState = useAuthStore((s) => s.setState);
+  const providerLogin = useAuthStore((s) => s.provider);
 
   const form = useForm<z.infer<typeof LoginSchema>>({
     resolver: zodResolver(LoginSchema),

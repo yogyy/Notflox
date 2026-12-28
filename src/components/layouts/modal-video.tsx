@@ -1,6 +1,5 @@
 import React from "react";
 import { toast } from "sonner";
-import { useAtom } from "jotai";
 import { cn } from "@/lib/utils";
 import { fetcher } from "@/lib/utils";
 import { Movie } from "~/types/tmdb-type";
@@ -10,34 +9,39 @@ import { useQuery } from "@tanstack/react-query";
 import { baseUrl, imgUrl } from "~/constants/movie";
 import { ModalVidDetails } from "./modal-video-details";
 import { Dialog, Transition } from "@headlessui/react";
-import { modalState, movieState } from "~/atoms/jotaiAtoms";
+import { useModalStore } from "@/store/modal-store";
 
 const ModalVid = ({ showDetail }: { showDetail?: boolean }) => {
-  const [showModal, setShowModal] = useAtom(modalState);
-  const [movie, setMovie] = useAtom(movieState);
+  const showModal = useModalStore((state) => state.showModal);
+  const setShowModal = useModalStore((state) => state.setShowModal);
+  const movie = useModalStore((state) => state.movie);
+  const setMovie = useModalStore((state) => state.setMovie);
   const [trailer, setTrailer] = React.useState("");
   const [videoError, setVideoError] = React.useState(false);
 
   const handleClose = () => {
     setShowModal(false);
     setMovie(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   };
 
-  const { data, isLoading } = useQuery(["movie", movie?.id], () =>
-    fetcher<Movie>(
-      `${baseUrl}/${movie?.first_air_date ? "/tv" : "/movie"}/${
-        movie?.id
-      }?language=en-US&append_to_response=videos`,
-    ),
-  );
+  const { data, isLoading } = useQuery({
+    queryKey: ["movie", movie?.id],
+    queryFn: () =>
+      fetcher<Movie>(
+        `${baseUrl}/${movie?.first_air_date ? "/tv" : "/movie"}/${
+          movie?.id
+        }?language=en-US&append_to_response=videos`,
+      ),
+    enabled: !!movie?.id,
+  });
 
   React.useEffect(() => {
     if (data?.videos) {
       const index = data.videos.results.findIndex(
         (element) => element.type === "Trailer",
       );
-      setTrailer(data.videos?.results[index]?.key);
+      // oxlint-disable-next-line react/set-state-in-effect
+      setTrailer(data.videos?.results[index]?.key ?? "");
       if (!data.videos?.results[index]?.key) {
         setVideoError(true);
         toast.error("Error", { description: "Trailer not available" });
@@ -58,11 +62,11 @@ const ModalVid = ({ showDetail }: { showDetail?: boolean }) => {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-black bg-opacity-60" />
+            <div className="fixed inset-0 bg-black/60" />
           </Transition.Child>
           <div
             className={cn(
-              "fixed inset-0 overflow-x-hidden overflow-y-scroll rounded-md scrollbar-hide",
+              "fixed inset-0 scrollbar-hide overflow-x-hidden overflow-y-scroll rounded-md",
               !showDetail && "",
             )}
           >
@@ -83,11 +87,7 @@ const ModalVid = ({ showDetail }: { showDetail?: boolean }) => {
                   )}
                 >
                   <div className="text-lg font-medium text-gray-300">
-                    <button
-                      type="button"
-                      className="sr-only"
-                      onClick={handleClose}
-                    >
+                    <button type="button" className="sr-only" onClick={handleClose}>
                       close modal
                     </button>
                     <div className="relative aspect-video h-auto w-full max-w-5xl focus:outline-none">

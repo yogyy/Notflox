@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "tabWidth": 2,
+  "printWidth": 90,
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "functions": ["cn", "cva", "clsx"],
+    "stylesheet": "./src/styles/globals.css"
+  },
+  "ignorePatterns": [
+    ".agents/**",
+    "docs/**",
+    "drizzle/**",
+    "README.md",
+    "AGENTS.md",
+    "skills-lock.json",
+    "components.json",
+    "constants/config.json"
+  ]
+}
