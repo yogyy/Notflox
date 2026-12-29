@@ -21,8 +21,7 @@ jobs:
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/notflox
       BETTER_AUTH_SECRET: ci-placeholder-secret-at-least-32-characters
       BETTER_AUTH_URL: http://localhost:3000
-      TMDB_API_KEY: ci-placeholder
-      NEXT_PUBLIC_API_ACCESS_TOKEN: ci-placeholder
+      TMDB_ACCESS_TOKEN: ci-placeholder
       UPSTASH_REDIS_REST_URL: https://example.upstash.io
       UPSTASH_REDIS_REST_TOKEN: ci-placeholder
     steps:

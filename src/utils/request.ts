@@ -1,7 +1,5 @@
 import { baseUrl } from "~/constants/movie";
 
-export const API_KEY = process.env.TMDB_API_KEY;
-
 const requests = {
   TrendingMovies: `${baseUrl}/trending/movie/week?language=en-US&with_networks=213`,
   DiscoverMovies: `${baseUrl}/discover/tv?include_adult=false&page=1&year=2023&without_genres=10749&with_networks=213`,

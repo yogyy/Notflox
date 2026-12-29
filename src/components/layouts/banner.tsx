@@ -1,3 +1,5 @@
+"use client";
+
 import "swiper/css";
 import Link from "next/link";
 import "swiper/css/effect-fade";

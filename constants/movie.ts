@@ -1,4 +1,5 @@
-const baseUrl = "https://api.themoviedb.org/3";
+const baseUrl = "/api/tmdb";
+const tmdbApiUrl = "https://api.themoviedb.org/3";
 const imgUrl = "https://image.tmdb.org/t/p";
 const imageOg = "https://image.tmdb.org/t/p/w1280";
 
@@ -43,4 +44,4 @@ const genreMovie = [
   { id: 37, name: "Western" },
 ];
 
-export { baseUrl, imgUrl, genreMovie, genreTv, imageOg };
+export { baseUrl, tmdbApiUrl, imgUrl, genreMovie, genreTv, imageOg };

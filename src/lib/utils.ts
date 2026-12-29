@@ -1,5 +1,5 @@
+import { createFetch, type BetterFetchOption } from "@better-fetch/fetch";
 import { imgUrl, genreMovie, genreTv } from "~/constants/movie";
-import axios, { AxiosRequestConfig } from "axios";
 
 export { cn } from "cn";
 
@@ -16,21 +16,21 @@ export function getImageUrl({
   return `${imgUrl}/w${width}_and_h${height}_bestv2${path}`;
 }
 
+const clientFetch = createFetch({
+  throw: true,
+  headers: {
+    accept: "application/json",
+  },
+});
+
 export async function fetcher<T>(
   endpoint: string,
-  options?: AxiosRequestConfig,
+  options?: Omit<BetterFetchOption, "method" | "throw">,
 ): Promise<T> {
-  const response = await axios.get(endpoint, {
+  return clientFetch<T>(endpoint, {
     ...options,
     method: "GET",
-    headers: {
-      ...options?.headers,
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.NEXT_PUBLIC_API_ACCESS_TOKEN}`,
-    },
   });
-
-  return await response.data;
 }
 
 export const convertGenreIdsToNames = (genreIds: number[], type: "movie" | "tv") => {

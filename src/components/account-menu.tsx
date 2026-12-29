@@ -1,7 +1,9 @@
+"use client";
+
 import { SVGProps } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { DEFAULT_USER_IMAGE } from "@/constants/user";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { authClient } from "@/lib/auth-client";

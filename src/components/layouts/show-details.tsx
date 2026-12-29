@@ -1,3 +1,5 @@
+"use client";
+
 import { Movie } from "~/types/tmdb-type";
 import { cn } from "@/lib/utils";
 import { NextImage } from "../next-image";

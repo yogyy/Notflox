@@ -22,5 +22,5 @@
     "react/exhaustive-effect-dependencies": "off",
     "import/no-unassigned-import": "off"
   },
-  "ignorePatterns": [".next/**", "drizzle/**", "bruno/**", "next-env.d.ts"]
+  "ignorePatterns": [".next/**", ".agents/**", "drizzle/**", "bruno/**", "next-env.d.ts"]
 }

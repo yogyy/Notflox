@@ -1,12 +1,15 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import { SearchIcon } from "./icons/general";
 import { useQueryState } from "nuqs";
 import { ChangeEvent, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/router";
+import { usePathname, useRouter } from "next/navigation";
 
 export const SearchInput = () => {
   const [query, setQuery] = useQueryState("q");
-  const { push, pathname } = useRouter();
+  const pathname = usePathname();
+  const { push } = useRouter();
   const searchRef = useRef<HTMLInputElement>(null);
   const [focused, setFocused] = useState(false);
 
@@ -30,7 +33,8 @@ export const SearchInput = () => {
     }
 
     if (query && query.length > 0 && pathname !== "/search") {
-      push("/search?q=" + query, undefined, { shallow: true });
+      const params = new URLSearchParams({ q: query });
+      push(`/search?${params.toString()}`);
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps

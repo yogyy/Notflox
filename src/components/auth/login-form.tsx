@@ -1,3 +1,5 @@
+"use client";
+
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -13,7 +15,7 @@ import {
 } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { FormError } from "./form-error";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/auth-store";
 import { Spinner } from "../icons/spinner";
 import { cn } from "@/lib/utils";
@@ -39,7 +41,8 @@ export const LoginForm = () => {
         fetchOptions: {
           onSuccess: () => {
             setState("login");
-            router.push("/profiles").then(() => toast.success("Welcome To Notflox"));
+            router.push("/profiles");
+            toast.success("Welcome To Notflox");
           },
         },
       });
@@ -55,7 +58,8 @@ export const LoginForm = () => {
         fetchOptions: {
           onSuccess: () => {
             setState("login");
-            router.push("/profiles").then(() => toast.success("Welcome To Notflox"));
+            router.push("/profiles");
+            toast.success("Welcome To Notflox");
           },
         },
       });

@@ -1,3 +1,5 @@
+"use client";
+
 import { fetcher } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { baseUrl } from "~/constants/movie";

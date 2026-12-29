@@ -1,3 +1,5 @@
+"use client";
+
 import { MoonIcon, SunIcon } from "./icons/general";
 import { useTheme } from "./theme-provider";
 

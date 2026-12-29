@@ -1,3 +1,5 @@
+"use client";
+
 import { AccountMenu } from "../account-menu";
 import { Netflix } from "../icons/logo";
 import { MenuIcon } from "../icons/general";
@@ -7,7 +9,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { SearchInput } from "../search-input";
 import { ThemeToggle } from "../theme-toggle";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import {
   Sheet,
   SheetContent,
@@ -57,7 +59,9 @@ export const Header = () => {
           </div>
 
           <div className="flex items-center gap-0.5 sm:gap-1">
-            <SearchInput />
+            <Suspense fallback={<div className="size-9" aria-hidden="true" />}>
+              <SearchInput />
+            </Suspense>
             <Notifications />
             <ThemeToggle />
             <AccountMenu />

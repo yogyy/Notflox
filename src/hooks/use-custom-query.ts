@@ -1,3 +1,5 @@
+"use client";
+
 import { fetcher } from "../lib/utils";
 import { Movie, MovieResponse } from "~/types/tmdb-type";
 import { QueryKey, useQuery, UseQueryOptions } from "@tanstack/react-query";

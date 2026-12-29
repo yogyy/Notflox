@@ -1,8 +1,10 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import { PlayListAdd, PlayListRemove } from "./icons/general";
 import { toast } from "sonner";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import { Button } from "./ui/button";
 import { Spinner } from "./icons/spinner";
 
@@ -16,7 +18,7 @@ interface Props {
 
 export const ButtonWatchlists = (props: Props) => {
   const queryClient = useQueryClient();
-  const { pathname } = useRouter();
+  const pathname = usePathname();
   const showType = pathname.split("/")[1];
   const key = `${showType}/${props.showId}`;
 

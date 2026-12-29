@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 
 type Theme = "light" | "dark" | "system";
@@ -37,7 +39,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = React.useState<Theme>("system");
   const [resolvedTheme, setResolvedTheme] = React.useState<ResolvedTheme>("light");
 
-  // Sync state with the inline script in _document.tsx after hydration.
+  // Sync state with the inline script in app/layout.tsx after hydration.
   React.useEffect(() => {
     let stored: string | null = null;
     try {

@@ -1,3 +1,5 @@
+"use client";
+
 import "swiper/css";
 import React from "react";
 import Link from "next/link";

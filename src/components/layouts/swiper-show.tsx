@@ -1,3 +1,5 @@
+"use client";
+
 import "swiper/css";
 import "swiper/css/free-mode";
 import { Movie } from "~/types/tmdb-type";

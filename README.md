@@ -27,9 +27,9 @@ An open-source movie, TV, and anime discovery app powered by [TMDB](https://www.
 
 | Layer | Choice |
 | --- | --- |
-| Framework | Next.js 14 (Pages Router), React 18, TypeScript (strict) |
-| Styling & UI | Tailwind CSS, Radix UI primitives, Swiper, Sonner |
-| Client data & state | TanStack Query v4, Jotai, `nuqs` |
+| Framework | Next.js 16 (App Router), React 19, TypeScript (strict) |
+| Styling & UI | Tailwind CSS, Base UI primitives, Swiper, Sonner |
+| Client data & state | TanStack Query v5, Zustand, `nuqs` |
 | API | Hono (mounted as a Next.js API catch-all), Zod validation |
 | Auth | Better Auth + Drizzle adapter (email/password, GitHub, Google) |
 | Database | PostgreSQL via Drizzle ORM (`postgres.js`) |
@@ -41,15 +41,15 @@ An open-source movie, TV, and anime discovery app powered by [TMDB](https://www.
 
 ```mermaid
 flowchart LR
-  B[Browser] --> P[Next.js Pages Router]
-  P -->|client fetches| T[TMDB API]
+  B[Browser] --> P[Next.js App Router]
+  P -->|server + /api/tmdb| T[TMDB API]
   B -->|/api/auth/*<br/>/api/watchlist/*| H[Hono API]
   H --> A[Better Auth]
   H --> DB[(PostgreSQL<br/>Drizzle ORM)]
 ```
 
-- **Pages** render with the Pages Router and fetch TMDB data with TanStack Query; detail pages are server-rendered with `getServerSideProps`.
-- **API** lives in a single Hono app (`src/lib/server/routes`) exposed through `src/pages/api/[[...route]].ts`.
+- **Pages** render with the App Router. Detail pages fetch TMDB data server-side (`src/lib/tmdb-server.ts`) and generate metadata with `generateMetadata`; client sections fetch through the `/api/tmdb` route handler with TanStack Query.
+- **API** lives in a single Hono app (`src/lib/server/routes`) exposed through `src/app/api/[[...route]]/route.ts`, alongside `/api/myip` and `/api/tmdb/[...path]` route handlers.
   - `/api/auth/*` is delegated to Better Auth.
   - `/api/watchlist/*` is session-protected; `GET` lists a user's watchlist, `GET /:type/:id` checks membership, `POST /:type/:id` toggles the row (the unique constraint `unique_watchlist` on `(media_type, show_id, user_id)` makes the toggle idempotent).
   - Request params and bodies are validated with `@hono/zod-validator` + Zod schemas (`src/lib/server/schema.ts`).
@@ -86,13 +86,11 @@ Create an account from the login page ("First time using Notflox?" → Sign Up),
 | `DATABASE_URL` | yes | PostgreSQL connection string |
 | `BETTER_AUTH_SECRET` | yes | Better Auth secret for signing/encrypting sessions |
 | `BETTER_AUTH_URL` | yes | Public base URL of the app (`http://localhost:3000` locally) |
-| `NEXT_PUBLIC_API_ACCESS_TOKEN` | yes | TMDB v4 read access token (currently used by the shared fetcher) |
-| `TMDB_API_KEY` | no | Reserved for the upcoming server-side TMDB integration |
+| `TMDB_ACCESS_TOKEN` | yes | Server-only TMDB v4 read access token used by `/api/tmdb` |
 | `GITHUB_ID` / `GITHUB_SECRET` | no | GitHub OAuth login |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | no | Google OAuth login |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | no | Umami analytics website id |
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | no | Upstash Redis for the scaffolded rate limiter |
-| `NODEJS_HELPERS` | Vercel | Must be `0` for Hono to work on Vercel with the Pages Router |
 
 ### Scripts
 
@@ -117,7 +115,7 @@ Create an account from the login page ("First time using Notflox?" → Sign Up),
 │   │   ├── auth.ts        # Better Auth server config
 │   │   ├── auth-client.ts # Better Auth browser client
 │   │   └── utils.ts       # cn(), TMDB fetcher, formatting helpers
-│   ├── pages/             # Pages Router routes + api/[[...route]].ts (Hono)
+│   ├── app/               # App Router pages, layouts, and API route handlers
 │   ├── styles/
 │   └── utils/request.ts   # TMDB endpoint catalog
 ├── constants/             # Image/TMDB config, genres, static data

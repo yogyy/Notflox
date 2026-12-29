@@ -1,7 +1,9 @@
+"use client";
+
 import React from "react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 
 interface NavbarItemProps extends Omit<React.ComponentProps<"ul">, "onSelect"> {
   onNavigate?: () => void;
@@ -14,12 +16,10 @@ export const NavbarItem = ({
   variant = "desktop",
   ...props
 }: NavbarItemProps) => {
-  const router = useRouter();
+  const pathname = usePathname();
 
   const isActive = (url: string) =>
-    url === "/"
-      ? router.pathname === "/"
-      : router.pathname === url || router.pathname.startsWith(`${url}/`);
+    url === "/" ? pathname === "/" : pathname === url || pathname.startsWith(`${url}/`);
 
   return (
     <ul

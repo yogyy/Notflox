@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/store/auth-store";
 import { authClient } from "@/lib/auth-client";
