@@ -34,8 +34,8 @@ export const PopularAnime = ({ anime, className, ...props }: PopularAnimeProps) 
                 alt={`banner ${tv.name || tv.title}`}
                 priority
               />
-              <div className="absolute bottom-0 h-auto w-full bg-red-600/80 pb-2">
-                <h1 className="flex items-center justify-center text-center text-base font-semibold tracking-wide text-white/90 md:text-xl lg:text-2xl">
+              <div className="absolute bottom-0 h-auto w-full bg-primary/90 pb-2">
+                <h1 className="flex items-center justify-center text-center text-base font-semibold tracking-wide text-primary-foreground md:text-xl lg:text-2xl">
                   {tv.name || tv.title}
                 </h1>
               </div>

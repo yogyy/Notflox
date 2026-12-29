@@ -7,7 +7,7 @@ export const CardWrapper = ({ children }: { children: React.ReactNode }) => {
   const setState = useAuthStore((s) => s.setState);
 
   return (
-    <Card className="w-full max-w-[450px] rounded border-none bg-black/90 p-0 px-4 pb-4 text-white shadow-md max-[400px]:w-screen sm:px-16 sm:py-12">
+    <Card className="w-full max-w-[450px] rounded border-none bg-card/95 p-0 px-4 pb-4 text-card-foreground shadow-md backdrop-blur-sm max-[400px]:w-screen sm:px-16 sm:py-12">
       <CardHeader className="p-0">
         <div className="mt-3 flex w-full flex-col items-start justify-center gap-y-4">
           <h1 className="text-3xl font-semibold">Sign In</h1>

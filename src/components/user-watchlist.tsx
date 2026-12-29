@@ -29,7 +29,7 @@ export const UserWatchlist = ({ data }: WatchlistProps) => {
               aria-label={show?.title}
               className="w-full outline-none"
             >
-              <div className="relative aspect-poster overflow-hidden rounded bg-zinc-800 transition duration-300 ease-out group-focus-within:bg-background group-hover:bg-background">
+              <div className="relative aspect-poster overflow-hidden rounded bg-muted transition duration-300 ease-out group-focus-within:bg-background group-hover:bg-background">
                 {show.posterPath ? (
                   <NextImage
                     src={getImageUrl({

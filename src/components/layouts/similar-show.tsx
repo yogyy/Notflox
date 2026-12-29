@@ -59,7 +59,7 @@ export const SimilarShow = ({ showId, type, genres }: SimilarProps) => {
       <div className="relative mx-4 h-auto space-y-0.5 md:space-y-2">
         <h2
           id="similar-show"
-          className="mb-5 scroll-mt-20 text-xl font-medium text-[#fcfbfb]"
+          className="mb-5 scroll-mt-20 text-xl font-medium text-foreground"
         >
           Similar Show
         </h2>
@@ -68,16 +68,16 @@ export const SimilarShow = ({ showId, type, genres }: SimilarProps) => {
           {similar?.map((show) => (
             <article key={show.id} className="group flex flex-col">
               <Link href={`/${type}/${show.id}`} className="w-fit">
-                <h1 className="text-xl transition duration-200 group-hover:text-red-400">
+                <h1 className="text-xl transition duration-200 group-hover:text-primary">
                   {show.title || show.name}
                 </h1>
               </Link>
-              <div className="relative flex flex-col text-[10px] text-gray-300 sm:flex-row sm:gap-2">
+              <div className="relative flex flex-col text-[10px] text-muted-foreground sm:flex-row sm:gap-2">
                 <span className="inline-flex gap-1">
                   <ClockIcon />
                   {tanggal(show.release_date || show.first_air_date)}
                 </span>
-                <span className="inline-flex cursor-pointer gap-1 hover:text-gray-300">
+                <span className="inline-flex cursor-pointer gap-1 hover:text-foreground">
                   <FolderIcon />
                   {convertGenreIdsToNames(show.genre_ids, type)}
                 </span>
@@ -85,7 +85,7 @@ export const SimilarShow = ({ showId, type, genres }: SimilarProps) => {
               <div className="flex max-h-[150px] gap-2 md:max-h-[249px]">
                 <Link
                   href={`/${type}/${show.id}`}
-                  className="relative flex aspect-poster w-24 items-center justify-center rounded bg-[#1c1c1c] brightness-75 transition duration-300 group-hover:brightness-100 md:w-40"
+                  className="relative flex aspect-poster w-24 items-center justify-center rounded bg-muted brightness-75 transition duration-300 group-hover:brightness-100 md:w-40"
                 >
                   {show.poster_path ? (
                     <NextImage
@@ -97,7 +97,7 @@ export const SimilarShow = ({ showId, type, genres }: SimilarProps) => {
                     <ImageNotFound />
                   )}
                 </Link>
-                <p className="scrollbar-hide max-h-[150px] flex-1 overflow-y-scroll text-sm text-balance text-gray-400 md:max-h-[249px]">
+                <p className="scrollbar-hide max-h-[150px] flex-1 overflow-y-scroll text-sm text-balance text-muted-foreground md:max-h-[249px]">
                   {show.overview} <br />
                 </p>
               </div>

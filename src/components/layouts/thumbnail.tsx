@@ -40,7 +40,7 @@ const InnerThumbnail = ({
     <div
       className={cn(
         thumbnailVariants({ variant }),
-        "bg-zinc-800 transition duration-300 group-focus-visible:bg-background hover:bg-background",
+        "bg-muted transition duration-300 group-focus-visible:bg-background hover:bg-background",
       )}
     >
       {thumbnailUrl ? (

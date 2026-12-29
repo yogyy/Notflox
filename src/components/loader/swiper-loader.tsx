@@ -2,7 +2,7 @@ import React from "react";
 import { cn } from "@/lib/utils";
 import { type VariantProps, cva } from "class-variance-authority";
 
-const thumbnailLoading = cva("animate-pulse rounded-sm bg-zinc-800 md:rounded", {
+const thumbnailLoading = cva("animate-pulse rounded-sm bg-muted md:rounded", {
   variants: {
     variant: {
       portrait: "aspect-poster w-[164px]",
@@ -21,7 +21,7 @@ export const SwiperLoading = ({ variant, className }: ThumbnailLoading) => {
   const arr = variant === "portrait" ? [...Array(3)] : [...Array(2)];
   return (
     <div className={cn("relative h-auto space-y-0.5 md:space-y-2")}>
-      <div className="mb-1 ml-5 h-4 w-44 animate-pulse bg-zinc-800" />
+      <div className="mb-1 ml-5 h-4 w-44 animate-pulse bg-muted" />
       <div className="relative">
         <div className="scrollbar-hide flex grow items-center space-x-2.5 overflow-x-scroll px-2.5 md:space-x-3.5">
           {arr.map((_, index) => (
@@ -29,7 +29,7 @@ export const SwiperLoading = ({ variant, className }: ThumbnailLoading) => {
               key={index}
               className={cn(
                 thumbnailLoading({ variant, className }),
-                "animate-pulse rounded-sm bg-zinc-800 md:rounded",
+                "animate-pulse rounded-sm bg-muted md:rounded",
               )}
             />
           ))}

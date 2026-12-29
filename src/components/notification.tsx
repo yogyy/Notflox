@@ -12,32 +12,35 @@ export const Notifications = () => {
   const setClicked = useNotificationStore((state) => state.setClicked);
 
   return (
-    <TooltipProvider delayDuration={200}>
+    <TooltipProvider delay={200}>
       <Tooltip>
         <TooltipTrigger
+          type="button"
           onClick={() => setClicked(true)}
-          className="group relative inline-flex items-center rounded-full p-1 text-base font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+          className="group relative inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span className="sr-only">notification</span>
-          <BellIcon className="h-6 w-6 text-gray-300" />
+          <span className="sr-only">Notifications</span>
+          <BellIcon className="size-5" />
           <div
             className={
               clicked
                 ? ""
-                : "absolute top-1 right-1 h-[7px] w-[7px] animate-pulse rounded-full bg-red-700"
+                : "absolute top-2 right-2 size-2 animate-pulse rounded-full bg-destructive ring-2 ring-background"
             }
           />
         </TooltipTrigger>
         <TooltipContent
           align="end"
           sideOffset={10}
-          className="rounded border-muted/20 bg-background/90 p-0"
+          className="rounded border-border bg-popover/95 p-0"
         >
           <div className="rounded-sm p-4">
             <span className="flex items-center">
-              <span className="text-sm font-medium text-gray-200">Greetings!</span>
+              <span className="text-sm font-medium text-popover-foreground">
+                Greetings!
+              </span>
             </span>
-            <span className="block text-sm text-gray-400">
+            <span className="block text-sm text-muted-foreground">
               Welcome to Notflox, enjoy surfing~
             </span>
           </div>

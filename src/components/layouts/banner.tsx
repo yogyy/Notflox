@@ -35,19 +35,19 @@ export const Banner = ({ banner, loading, className, ...props }: BannerProps) =>
             <SwiperSlide key={bann.id}>
               <div
                 className={cn(
-                  "relative aspect-video w-full bg-background object-cover brightness-50 sm:h-[56.25vw]",
+                  "relative aspect-video w-full bg-background sm:h-[56.25vw]",
                   loading ? "hidden" : "block",
                 )}
               >
                 <NextImage
                   src={`${imgUrl}/original${bann?.backdrop_path || bann?.poster_path}`}
                   alt={`banner ${bann?.title || bann?.name}`}
-                  className="bg-background"
+                  className="bg-background brightness-50"
                   priority
                 />
                 <div className="absolute bottom-0 h-3/4 w-full bg-linear-to-b from-transparent to-background" />
               </div>
-              <div className="absolute top-[50%] z-20 ml-4 hidden min-w-[300px] flex-col gap-3 drop-shadow-lg xs:flex md:ml-16 xl:top-[20%]">
+              <div className="absolute top-[50%] z-20 ml-4 hidden min-w-[300px] flex-col gap-3 text-white drop-shadow-lg xs:flex md:ml-16 xl:top-[20%]">
                 <Link
                   className="w-fit"
                   href={bann.release_date ? `/movie/${bann.id}` : `/tv/${bann.id}`}

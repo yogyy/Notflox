@@ -30,7 +30,9 @@ export const ButtonWatchlists = (props: Props) => {
     onSuccess: (result) => {
       queryClient.invalidateQueries({ queryKey: ["watchlist", key] });
       toast(result?.message, {
-        classNames: { toast: "!bg-background/80 !justify-center" },
+        classNames: {
+          toast: "!justify-center !border-border !bg-background/80 !text-foreground",
+        },
         position: "top-center",
       });
     },
@@ -50,7 +52,9 @@ export const ButtonWatchlists = (props: Props) => {
       title={data?.in_list ? "Remove from Watchlist" : "Add to Watchlist"}
       disabled={loadingQuery || loadingMutate}
       className={cn(
-        data?.in_list ? "bg-primary/70" : "bg-card/70",
+        data?.in_list
+          ? "bg-primary/70 text-primary-foreground hover:bg-primary"
+          : "bg-card/70 text-card-foreground hover:bg-card",
         "w-32 justify-between sm:w-40",
       )}
       onClick={() => mutate()}

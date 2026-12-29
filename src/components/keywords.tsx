@@ -34,14 +34,14 @@ export const Keywords = ({ showId, type }: KeywordProps) => {
         [...Array(12)].map((_, index) => (
           <p
             key={index}
-            className="relative m-1 h-5 w-20 animate-pulse bg-white/5 text-transparent first:ml-0 md:h-6"
+            className="relative m-1 h-5 w-20 animate-pulse bg-muted text-transparent first:ml-0 md:h-6"
             aria-label="keyword loading"
           ></p>
         ))}
       {data?.map((keyword) => (
         <p
           key={keyword.id}
-          className="m-1 w-max cursor-default rounded-sm bg-white/5 px-2 text-sm text-gray-300 hover:bg-white/10 hover:text-gray-200 md:text-base"
+          className="m-1 w-max cursor-default rounded-sm bg-secondary px-2 text-sm text-secondary-foreground hover:bg-accent hover:text-accent-foreground md:text-base"
         >
           {keyword.name}
         </p>

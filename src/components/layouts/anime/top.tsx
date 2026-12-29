@@ -36,7 +36,7 @@ export const TopAnime = ({ className, ...props }: ComponentProps<"ul">) => {
               <Link
                 href={`/tv/${tv.id}`}
                 target="_blank"
-                className="text-[#ababab] transition-colors duration-200 first:text-foreground/80 hover:text-foreground focus-visible:text-foreground"
+                className="text-muted-foreground transition-colors duration-200 first:text-foreground/80 hover:text-foreground focus-visible:text-foreground"
               >
                 {index === 0 ? (
                   <div className="relative aspect-video h-full max-h-[200px] w-full">

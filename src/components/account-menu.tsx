@@ -1,23 +1,27 @@
-import { SVGProps, useState } from "react";
+import { SVGProps } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { DEFAULT_USER_IMAGE } from "@/constants/user";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { cn } from "@/lib/utils";
 import { authClient } from "@/lib/auth-client";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import Link from "next/link";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { LogInIcon, LogOutIcon } from "@/components/icons/general";
 
 export const AccountMenu = () => {
   const { data: session } = authClient.useSession();
   const { push } = useRouter();
-  const [open, setOpen] = useState(false);
   const defaultPict = DEFAULT_USER_IMAGE;
+  const sessionUser = session?.user;
+  const userImage = sessionUser?.image || defaultPict;
+  const userName = sessionUser?.name || "Profile";
 
   async function logOut() {
     await authClient.signOut({
@@ -30,68 +34,49 @@ export const AccountMenu = () => {
   }
 
   return (
-    <TooltipProvider delayDuration={200}>
-      <Tooltip open={open} onOpenChange={setOpen}>
-        <TooltipTrigger className="relative flex items-center gap-1 rounded-md bg-black/20 hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600/75">
-          <Avatar className="h-8 w-8 rounded-md">
-            <AvatarImage
-              src={session?.user?.image ? session?.user.image : defaultPict}
-              alt={session?.user?.name || "user"}
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label="Account menu"
+        className="group relative inline-flex h-9 cursor-pointer items-center gap-1 rounded-md px-1 text-foreground transition-colors hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-accent"
+      >
+        <Avatar className="size-7 rounded-md">
+          <AvatarImage src={userImage} alt={sessionUser?.name || "user"} />
+          <AvatarFallback className="bg-muted text-xs text-muted-foreground">
+            {sessionUser?.name.slice(0, 3) || "lex"}
+          </AvatarFallback>
+        </Avatar>
+        <CaretIcon className="hidden size-5 shrink-0 transition-transform duration-300 group-data-popup-open:rotate-180 sm:block" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" sideOffset={10} className="w-60">
+        <DropdownMenuGroup>
+          <DropdownMenuItem className="gap-2" onClick={() => push("/profiles")}>
+            <Image
+              width={32}
+              height={32}
+              className="size-8 rounded-md object-cover"
+              unoptimized
+              src={userImage}
+              alt={sessionUser?.name || "Anonymous User"}
             />
-            <AvatarFallback className="bg-black">
-              {session ? session?.user.name.slice(0, 3) : "lex"}
-            </AvatarFallback>
-          </Avatar>
-          <CaretIcon
-            className={cn(open ? "rotate-180" : "", "transition-transform duration-300")}
-          />
-        </TooltipTrigger>
-        <TooltipContent
-          sideOffset={10}
-          align="end"
-          className="flex w-60 flex-col gap-1 rounded border border-muted/20 bg-card/90"
-        >
-          <div className="group rounded-md">
-            <button
-              onClick={() => push("/profiles")}
-              type="button"
-              className={`flex w-full items-center gap-2 px-2 py-2 text-sm`}
-            >
-              <Image
-                width={32}
-                height={32}
-                className="rounded-md"
-                unoptimized
-                src={session?.user?.image ? session?.user.image : defaultPict}
-                alt={session?.user?.name || "Anonymous User"}
-              />
-              <p className="text-start text-sm text-white group-hover:underline group-hover/item:underline">
-                {session?.user?.name || "Profile"}
-              </p>
-            </button>
-          </div>
-          <div className="-mx-1 border-t border-muted/20"></div>
-          <div className="group rounded-md">
-            {session ? (
-              <button
-                type="button"
-                onClick={logOut}
-                className="flex w-full items-center justify-center gap-2 px-2 py-1 text-sm text-white group-hover:underline"
-              >
-                Logout
-              </button>
-            ) : (
-              <Link
-                className="flex w-full items-center justify-center gap-2 px-2 py-1 text-sm text-white group-hover:underline"
-                href="/auth"
-              >
-                Login
-              </Link>
-            )}
-          </div>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+            <span className="truncate font-medium">{userName}</span>
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          {session ? (
+            <DropdownMenuItem variant="destructive" onClick={logOut}>
+              <LogOutIcon />
+              Logout
+            </DropdownMenuItem>
+          ) : (
+            <DropdownMenuItem render={<Link href="/auth" />} nativeButton={false}>
+              <LogInIcon />
+              Login
+            </DropdownMenuItem>
+          )}
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 };
 

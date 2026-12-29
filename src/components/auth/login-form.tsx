@@ -80,7 +80,7 @@ export const LoginForm = () => {
                     <FormControl>
                       <Input
                         {...field}
-                        className="min-h-14 rounded border-zinc-600 text-zinc-100"
+                        className="min-h-14 rounded"
                         disabled={form.formState.isSubmitting}
                         placeholder="John Constantine"
                         type="text"
@@ -100,7 +100,7 @@ export const LoginForm = () => {
                     <Input
                       {...field}
                       className={cn(
-                        "min-h-14 rounded border-zinc-600 text-zinc-100",
+                        "min-h-14 rounded",
                         form.getFieldState("email").invalid && "border-destructive",
                       )}
                       autoComplete="off"
@@ -122,7 +122,7 @@ export const LoginForm = () => {
                     <Input
                       {...field}
                       className={cn(
-                        "min-h-14 rounded border-zinc-600 text-zinc-100",
+                        "min-h-14 rounded",
                         form.getFieldState("password").invalid && "border-destructive",
                       )}
                       autoComplete="off"
@@ -150,7 +150,7 @@ export const LoginForm = () => {
             )}
           >
             {form.formState.isSubmitting ? (
-              <Spinner className="h-5 w-5 animate-spin text-white" />
+              <Spinner className="h-5 w-5 animate-spin" />
             ) : (
               <span>{state === "login" ? "Sign In" : "Sign Up"}</span>
             )}

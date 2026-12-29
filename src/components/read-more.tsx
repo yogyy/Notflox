@@ -22,7 +22,7 @@ export const LongText = ({ text, maxLength, href, className, ...props }: LTProps
       {isExpanded ? text : text?.slice(0, maxLength)}
       {isExpanded ? (
         <button
-          className="ml-2 rounded-sm bg-black/20 px-2 font-semibold text-white hover:bg-black"
+          className="ml-2 rounded-sm bg-secondary/90 px-2 font-semibold text-secondary-foreground hover:bg-accent"
           onClick={toggleExpanded}
         >
           Read less
@@ -30,7 +30,7 @@ export const LongText = ({ text, maxLength, href, className, ...props }: LTProps
       ) : (
         <Link
           href={href}
-          className="ml-2 rounded-sm bg-black/5 px-2 font-semibold text-white/90 hover:bg-black/50"
+          className="ml-2 rounded-sm bg-secondary/90 px-2 font-semibold text-secondary-foreground hover:bg-accent"
           onClick={toggleExpanded}
         >
           ...Read more

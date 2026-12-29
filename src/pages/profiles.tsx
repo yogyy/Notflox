@@ -21,11 +21,11 @@ const Profiles = () => {
   return (
     <div className="relative z-[2] mx-auto mt-5 max-w-7xl space-y-7 pb-16 sm:mt-16">
       <div className="flex flex-col">
-        <h1 className="text-center text-3xl text-white">Who&#39;s watching?</h1>
-        <p className="text-center text-gray-400">Choose a profile to watch.</p>
+        <h1 className="text-center text-3xl text-foreground">Who&#39;s watching?</h1>
+        <p className="text-center text-muted-foreground">Choose a profile to watch.</p>
         <Link
           href="/"
-          className="group mx-auto mt-10 w-fit flex-col overflow-hidden rounded-lg ring-2 ring-transparent transition duration-300 ease-out hover:ring-gray-200"
+          className="group mx-auto mt-10 w-fit flex-col overflow-hidden rounded-lg ring-2 ring-transparent transition duration-300 ease-out hover:ring-primary"
         >
           <div className="relative flex flex-col items-center justify-center overflow-hidden border border-transparent group-hover:cursor-pointer">
             <Image
@@ -40,7 +40,7 @@ const Profiles = () => {
             />
           </div>
         </Link>
-        <p className="mt-4 text-center text-lg font-semibold tracking-wide text-gray-400">
+        <p className="mt-4 text-center text-lg font-semibold tracking-wide text-muted-foreground">
           {user?.name || "Anonymous"}
         </p>
       </div>
@@ -52,7 +52,7 @@ const Profiles = () => {
             <ul className="moviecard-container relative mt-6 grid grid-cols-2 gap-y-[4vw] min-[460px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-5">
               {[...Array(8)].map((_, index) => (
                 <li key={index} className="relative overflow-hidden px-[.2vw]">
-                  <div className="relative aspect-poster animate-pulse rounded bg-zinc-800"></div>
+                  <div className="relative aspect-poster animate-pulse rounded bg-muted"></div>
                 </li>
               ))}
             </ul>

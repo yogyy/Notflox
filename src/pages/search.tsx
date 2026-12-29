@@ -42,16 +42,16 @@ const SearchPage = () => {
           </h1>
         ) : (
           <>
-            <h1 className="text-xl text-gray-600">
-              Result for: <span className="text-white">{query}</span>
+            <h1 className="text-xl text-muted-foreground">
+              Result for: <span className="text-foreground">{query}</span>
             </h1>
             <div className="w-full">
               {query && query.length >= 3 && isLoading && (
                 <ul className="relative grid grid-cols-2 gap-y-[4vw] sm:grid-cols-3 lg:grid-cols-4">
                   {[...Array(12)].map((_item, index) => (
                     <li key={index} className="relative w-full px-[.2vw]">
-                      <div className="aspect-video min-h-16 w-full animate-pulse rounded bg-zinc-800"></div>
-                      <p className="mx-0.5 mt-0.5 h-4 w-1/2 bg-foreground/70"></p>
+                      <div className="aspect-video min-h-16 w-full animate-pulse rounded bg-muted"></div>
+                      <p className="mx-0.5 mt-0.5 h-4 w-1/2 animate-pulse rounded bg-muted"></p>
                     </li>
                   ))}
                 </ul>
@@ -59,7 +59,7 @@ const SearchPage = () => {
               {data?.length === 0 ? (
                 <div className="text-primary/70 italic">
                   No result found for&nbsp;
-                  <span className="text-white">{query}</span>
+                  <span className="text-foreground">{query}</span>
                 </div>
               ) : (
                 <ul
@@ -79,7 +79,7 @@ const SearchPage = () => {
                           aria-label={show?.name || show?.title}
                           className="min-h-16 w-full outline-none"
                         >
-                          <div className="relative aspect-video w-auto overflow-hidden rounded bg-zinc-800 transition duration-300 ease-out group-focus-within:bg-background group-hover:bg-background">
+                          <div className="relative aspect-video w-auto overflow-hidden rounded bg-muted transition duration-300 ease-out group-focus-within:bg-background group-hover:bg-background">
                             {show?.backdrop_path || show.poster_path ? (
                               <NextImage
                                 src={

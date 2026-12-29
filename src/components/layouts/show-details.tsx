@@ -16,9 +16,9 @@ export const ShowDetails = ({ show, playFunc, className, ...props }: DetailProps
   return (
     <article
       className={cn(
-        "relative flex flex-col gap-5 px-5 pt-4 sm:items-center",
-        "mx-auto max-w-7xl justify-start bg-linear-to-b from-[#5f5f5f]/20 to-background/20",
-        "md:-mt-[20%] md:flex-row md:items-start md:bg-none lg:-mt-[40%]",
+        "relative flex flex-col gap-5 px-5 pt-4 pb-5 sm:items-center",
+        "mx-auto max-w-7xl justify-start bg-background/95 backdrop-blur-sm",
+        "md:-mt-[20%] md:flex-row md:items-start md:rounded-xl md:border md:border-border/60 md:p-6 md:shadow-lg lg:-mt-[40%]",
         className,
       )}
       {...props}
@@ -56,17 +56,19 @@ export const ShowDetails = ({ show, playFunc, className, ...props }: DetailProps
         </div>
       </div>
       <div className="w-full">
-        <div className="border-b border-zinc-800/25 pb-2">
-          <h1 className="text-xl font-semibold text-red-600">
+        <div className="border-b border-border pb-2">
+          <h1 className="text-xl font-semibold text-primary">
             {show?.name || show?.title}&nbsp;
-            <span className="text-gray-300">
+            <span className="text-foreground">
               ({show?.first_air_date?.slice(0, 4) || show?.release_date?.slice(0, 4)})
             </span>
           </h1>
-          <h2 className="text-gray-500">{show?.original_name || show?.original_title}</h2>
-          <p className="text-sm text-gray-400 lg:text-base">{show?.overview}</p>
+          <h2 className="text-muted-foreground">
+            {show?.original_name || show?.original_title}
+          </h2>
+          <p className="text-sm text-foreground/80 lg:text-base">{show?.overview}</p>
         </div>
-        <div className="mt-3 border-b border-zinc-800/25 pb-2 text-sm text-gray-300">
+        <div className="mt-3 border-b border-border pb-2 text-sm text-foreground/80">
           <p className="text-inherit">
             Aired : {tanggal(show?.first_air_date || show?.release_date)}
             {show?.first_air_date && (
@@ -76,7 +78,7 @@ export const ShowDetails = ({ show, playFunc, className, ...props }: DetailProps
           <p className="text-inherit">Status : {show?.status}</p>
           <p className="text-inherit">
             Genre :&nbsp;
-            <span className="text-red-300">
+            <span className="text-primary">
               {show?.genres.map((genre) => genre.name).join(", ")}
             </span>
           </p>

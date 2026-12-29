@@ -23,7 +23,7 @@ const Auth = () => {
           className="absolute z-[-10] hidden h-full w-full object-cover md:block lg:bg-cover"
           priority
         />
-        <div className="relative flex h-svh w-full justify-center bg-black pt-20 max-[400px]:justify-start sm:items-center sm:pt-0 md:bg-black/70">
+        <div className="relative flex h-svh w-full justify-center bg-background pt-20 max-[400px]:justify-start sm:items-center sm:pt-0 md:bg-black/70">
           <div className="fixed top-0 left-0 w-full py-6 sm:px-8">
             <div className="m-auto xl:max-w-[calc(83.3333%-6rem)]">
               <div className="mt-2 ml-4">

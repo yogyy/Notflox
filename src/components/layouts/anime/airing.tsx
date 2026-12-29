@@ -68,7 +68,7 @@ export const AiringAnime = ({ className, ...props }: AiringProps) => {
                 aria-label={tv?.name || tv?.title}
                 className="relative flex aspect-poster h-auto w-auto flex-col gap-0.5 outline-none"
               >
-                <div className="relative aspect-poster h-full w-full overflow-hidden rounded bg-zinc-800 transition duration-300 ease-out group-focus-within:bg-background group-hover:bg-background">
+                <div className="relative aspect-poster h-full w-full overflow-hidden rounded bg-muted transition duration-300 ease-out group-focus-within:bg-background group-hover:bg-background">
                   {tv?.poster_path ? (
                     <NextImage
                       src={`${imgUrl}/w220_and_h330_bestv2${tv?.poster_path}`}
@@ -78,7 +78,7 @@ export const AiringAnime = ({ className, ...props }: AiringProps) => {
                     <ImageNotFound />
                   )}
                 </div>
-                <span className="max-h-8 w-full text-pretty text-[#ababab] transition duration-200 group-focus-within:text-white group-hover:text-white">
+                <span className="max-h-8 w-full text-pretty text-muted-foreground transition duration-200 group-focus-within:text-foreground group-hover:text-foreground">
                   <p className="truncate text-center text-[14px] leading-4">{tv?.name}</p>
                 </span>
               </Link>

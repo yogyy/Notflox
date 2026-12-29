@@ -9,6 +9,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NuqsAdapter } from "nuqs/adapters/next/pages";
 import { NextPage } from "next";
 import { ReactElement, ReactNode } from "react";
+import { ThemeProvider, useTheme } from "@/components/theme-provider";
 
 Router.events.on("routeChangeStart", (url) => {
   if (String(url).startsWith("/search")) return;
@@ -39,16 +40,23 @@ type AppPropsWithLayout = AppProps & {
   Component: NextPageWithLayout;
 };
 
+function ThemedToaster() {
+  const { resolvedTheme } = useTheme();
+  return <Toaster theme={resolvedTheme} />;
+}
+
 export default function App({ Component, pageProps }: AppPropsWithLayout) {
   const getLayout = Component.getLayout ?? ((page) => page);
   const component = getLayout(<Component {...pageProps} />);
   return (
     <QueryClientProvider client={queryClient}>
-      {process.env.NODE_ENV === "development" && (
-        <ReactQueryDevtools initialIsOpen={false} />
-      )}
-      <NuqsAdapter>{component}</NuqsAdapter>
-      <Toaster theme="dark" />
+      <ThemeProvider>
+        {process.env.NODE_ENV === "development" && (
+          <ReactQueryDevtools initialIsOpen={false} />
+        )}
+        <NuqsAdapter>{component}</NuqsAdapter>
+        <ThemedToaster />
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

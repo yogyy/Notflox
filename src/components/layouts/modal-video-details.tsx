@@ -14,14 +14,14 @@ export const ModalVidDetails = ({ movie, closeModal, loading }: ModalVidDetailsP
     <div className="flex space-x-16 rounded-b-md px-8 py-8">
       {loading ? (
         <div className="relative flex w-full flex-col space-y-6">
-          <div className="h-5 w-1/3 animate-pulse rounded-sm bg-zinc-800" />
-          <div className="h-3.5 w-1/6 animate-pulse rounded-sm bg-green-400" />
+          <div className="h-5 w-1/3 animate-pulse rounded-sm bg-muted" />
+          <div className="h-3.5 w-1/6 animate-pulse rounded-sm bg-chart-4" />
           <div className="flex flex-col gap-y-4">
-            <div className="h-4 w-1/3 animate-pulse rounded-sm bg-zinc-800" />
-            <div className="h-4 w-1/12 animate-pulse rounded-sm bg-zinc-800" />
-            <div className="h-4 w-1/4 animate-pulse rounded-sm bg-zinc-800" />
+            <div className="h-4 w-1/3 animate-pulse rounded-sm bg-muted" />
+            <div className="h-4 w-1/12 animate-pulse rounded-sm bg-muted" />
+            <div className="h-4 w-1/4 animate-pulse rounded-sm bg-muted" />
           </div>
-          <div className="h-4 w-3/5 animate-pulse rounded-sm bg-zinc-800" />
+          <div className="h-4 w-3/5 animate-pulse rounded-sm bg-muted" />
         </div>
       ) : (
         <div className="w-full space-y-6 text-lg">
@@ -31,14 +31,14 @@ export const ModalVidDetails = ({ movie, closeModal, loading }: ModalVidDetailsP
               title="close"
               onClick={closeModal}
               type="button"
-              className="absolute -top-6 right-0 grid h-8 w-8 place-content-center rounded-full bg-black"
+              className="absolute -top-6 right-0 grid h-8 w-8 place-content-center rounded-full bg-secondary text-secondary-foreground hover:bg-accent"
             >
               <XIcon />
             </button>
           </div>
           <div className="flex items-center space-x-2 text-sm">
             <p
-              className="inline-flex items-center justify-center gap-1 text-sm font-semibold text-green-400"
+              className="inline-flex items-center justify-center gap-1 text-sm font-semibold text-chart-4"
               title="average vote"
             >
               <span>
@@ -51,18 +51,18 @@ export const ModalVidDetails = ({ movie, closeModal, loading }: ModalVidDetailsP
                 ? tanggal(movie?.release_date)
                 : tanggal(movie?.first_air_date)}
             </p>
-            <div className="flex h-4 items-center justify-center rounded border border-white/40 px-1.5 text-xs text-green-400">
+            <div className="flex h-4 items-center justify-center rounded border border-border px-1.5 text-xs text-chart-4">
               HD
             </div>
           </div>
           <div className="flex flex-col-reverse justify-between gap-x-10 gap-y-4 font-light">
-            <p className="w-5/6 text-gray-300">
+            <p className="w-5/6 text-muted-foreground">
               {movie?.overview}{" "}
               {!movie?.overview && (
                 <>
-                  <span className="text-red-500">overview not avaiable.</span> Lorem ipsum
-                  dolor sit amet consectetur adipisicing elit. Cumque at illo vero eius
-                  doloremque, ut magnam nobis minima, officia odit quia?
+                  <span className="text-destructive">overview not avaiable.</span> Lorem
+                  ipsum dolor sit amet consectetur adipisicing elit. Cumque at illo vero
+                  eius doloremque, ut magnam nobis minima, officia odit quia?
                 </>
               )}
             </p>

@@ -1,10 +1,7 @@
-import { type ClassValue, clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
 import { imgUrl, genreMovie, genreTv } from "~/constants/movie";
 import axios, { AxiosRequestConfig } from "axios";
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+
+export { cn } from "cn";
 
 type ImageVariant = "portrait" | "lanscape";
 export function getImageUrl({

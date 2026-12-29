@@ -24,8 +24,8 @@ export const Social = ({ disabled }: { disabled: boolean }) => {
       <Button
         size="default"
         disabled={disabled || provider !== null}
-        className="w-full rounded bg-white/10 text-white hover:bg-white/20 focus-visible:bg-white/20"
-        variant="ghost"
+        className="w-full rounded"
+        variant="secondary"
         onClick={() => {
           socialSignIn("google");
           setProvider("google");
@@ -33,7 +33,7 @@ export const Social = ({ disabled }: { disabled: boolean }) => {
         data-umami-event="Google Signin button"
       >
         {provider === "google" ? (
-          <Spinner className="h-5 w-5 animate-spin text-white" />
+          <Spinner className="h-5 w-5 animate-spin" />
         ) : (
           <Google className="h-5 w-5" />
         )}
@@ -41,8 +41,8 @@ export const Social = ({ disabled }: { disabled: boolean }) => {
       <Button
         size="default"
         disabled={disabled || provider !== null}
-        className="w-full rounded bg-white/10 text-white hover:bg-white/20 hover:text-current focus-visible:bg-white/20"
-        variant="ghost"
+        className="w-full rounded"
+        variant="secondary"
         onClick={() => {
           socialSignIn("github");
           setProvider("github");
@@ -50,7 +50,7 @@ export const Social = ({ disabled }: { disabled: boolean }) => {
         data-umami-event="Github Signin button"
       >
         {provider === "github" ? (
-          <Spinner className="h-5 w-5 animate-spin text-white" />
+          <Spinner className="h-5 w-5 animate-spin" />
         ) : (
           <Github className="h-5 w-5" />
         )}
