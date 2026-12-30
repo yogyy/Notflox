@@ -143,6 +143,22 @@
 }
 
 @layer components {
+  .auth-page button {
+    transition-property: transform, color, background-color, border-color, opacity;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .auth-page button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .auth-page button {
+      transition-property: color, background-color, border-color, opacity;
+    }
+  }
+
   .bg-pattern {
     background-color: color-mix(in oklab, var(--foreground) 3%, transparent);
     -webkit-mask-image: url("data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMicgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyBmaWxsPSdub25lJyBzdHJva2U9J2JsYWNrJz48cGF0aCBkPSdNMCAuNUgzMS41VjMyJy8+PC9zdmc+");

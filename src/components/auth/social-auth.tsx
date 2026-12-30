@@ -22,12 +22,12 @@ export const Social = ({ disabled }: { disabled: boolean }) => {
   };
 
   return (
-    <div className="mt-3 flex w-full items-center gap-x-2">
+    <div className="grid w-full grid-cols-2 gap-3">
       <Button
         size="default"
         disabled={disabled || provider !== null}
-        className="w-full rounded"
-        variant="secondary"
+        className="min-h-12 w-full space-x-1 rounded-lg border border-border bg-background/60 font-medium shadow-none hover:bg-accent"
+        variant="outline"
         onClick={() => {
           socialSignIn("google");
           setProvider("google");
@@ -37,14 +37,17 @@ export const Social = ({ disabled }: { disabled: boolean }) => {
         {provider === "google" ? (
           <Spinner className="h-5 w-5 animate-spin" />
         ) : (
-          <Google className="h-5 w-5" />
+          <>
+            <Google className="h-4 w-4" />
+            <span>Google</span>
+          </>
         )}
       </Button>
       <Button
         size="default"
         disabled={disabled || provider !== null}
-        className="w-full rounded"
-        variant="secondary"
+        className="min-h-12 w-full space-x-1 rounded-lg border border-border bg-background/60 font-medium shadow-none hover:bg-accent"
+        variant="outline"
         onClick={() => {
           socialSignIn("github");
           setProvider("github");
@@ -54,7 +57,10 @@ export const Social = ({ disabled }: { disabled: boolean }) => {
         {provider === "github" ? (
           <Spinner className="h-5 w-5 animate-spin" />
         ) : (
-          <Github className="h-5 w-5" />
+          <>
+            <Github className="h-4 w-4" />
+            <span>GitHub</span>
+          </>
         )}
       </Button>
     </div>

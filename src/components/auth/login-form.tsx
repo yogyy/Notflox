@@ -12,6 +12,7 @@ import {
   FormField,
   FormItem,
   FormMessage,
+  FormLabel,
 } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { FormError } from "./form-error";
@@ -73,7 +74,7 @@ export const LoginForm = () => {
   return (
     <div>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
           <div className="space-y-4">
             {state === "register" && (
               <FormField
@@ -81,10 +82,13 @@ export const LoginForm = () => {
                 name="username"
                 render={({ field }) => (
                   <FormItem>
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
+                      Name
+                    </FormLabel>
                     <FormControl>
                       <Input
                         {...field}
-                        className="min-h-14 rounded"
+                        className="min-h-12 rounded-lg bg-background/70 px-4"
                         disabled={form.formState.isSubmitting}
                         placeholder="John Constantine"
                         type="text"
@@ -100,16 +104,20 @@ export const LoginForm = () => {
               name="email"
               render={({ field }) => (
                 <FormItem>
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
+                    Email address
+                  </FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       className={cn(
-                        "min-h-14 rounded",
+                        "min-h-12 rounded-lg bg-background/70 px-4",
                         form.getFieldState("email").invalid && "border-destructive",
                       )}
-                      autoComplete="off"
+                      autoComplete="email"
+                      inputMode="email"
                       disabled={form.formState.isSubmitting}
-                      placeholder="Email"
+                      placeholder="you@example.com"
                       type="email"
                     />
                   </FormControl>
@@ -122,14 +130,17 @@ export const LoginForm = () => {
               name="password"
               render={({ field }) => (
                 <FormItem>
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
+                    Password
+                  </FormLabel>
                   <FormControl>
                     <Input
                       {...field}
                       className={cn(
-                        "min-h-14 rounded",
+                        "min-h-12 rounded-lg bg-background/70 px-4",
                         form.getFieldState("password").invalid && "border-destructive",
                       )}
-                      autoComplete="off"
+                      autoComplete={state === "login" ? "current-password" : "new-password"}
                       disabled={form.formState.isSubmitting}
                       placeholder="Password"
                       type="password"
@@ -149,7 +160,7 @@ export const LoginForm = () => {
             disabled={form.formState.isSubmitting || providerLogin !== null}
             type="submit"
             className={cn(
-              "min-h-10 w-full rounded font-medium tracking-wide focus-visible:bg-primary/90",
+              "min-h-12 w-full rounded-lg font-semibold tracking-wide focus-visible:bg-primary/90",
               form.formState.isSubmitting && "opacity-70",
             )}
           >
@@ -161,6 +172,14 @@ export const LoginForm = () => {
           </Button>
         </form>
       </Form>
+      <div
+        className="my-5 flex items-center gap-3 text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase"
+        aria-hidden="true"
+      >
+        <span className="h-px flex-1 bg-border" />
+        Or continue with
+        <span className="h-px flex-1 bg-border" />
+      </div>
       <Social disabled={form.formState.isSubmitting} />
     </div>
   );
