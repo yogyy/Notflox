@@ -35,10 +35,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Providers>{children}</Providers>
         {process.env.NODE_ENV !== "development" && (
-          <Script
+          <script
             defer
             src="/script.analytics.js"
-            strategy="beforeInteractive"
             data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
           />
         )}
