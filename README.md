@@ -86,6 +86,8 @@ Create an account from the login page ("First time using Notflox?" → Sign Up),
 | `DATABASE_URL` | yes | PostgreSQL connection string |
 | `BETTER_AUTH_SECRET` | yes | Better Auth secret for signing/encrypting sessions |
 | `BETTER_AUTH_URL` | yes | Public base URL of the app (`http://localhost:3000` locally) |
+| `NEXT_PUBLIC_TURNSTILE_KEY` | yes | Cloudflare Turnstile site key shown on email/password sign-in and sign-up |
+| `TURNSTILE_SECRET` | yes | Server-only Turnstile secret used to verify email/password auth tokens |
 | `TMDB_ACCESS_TOKEN` | yes | Server-only TMDB v4 read access token used by `/api/tmdb` |
 | `GITHUB_ID` / `GITHUB_SECRET` | no | GitHub OAuth login |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | no | Google OAuth login |

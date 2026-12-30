@@ -22,12 +22,27 @@ import { Spinner } from "../icons/spinner";
 import { cn } from "@/lib/utils";
 import { Social } from "./social-auth";
 import { authClient } from "@/lib/auth-client";
+import { TurnstileWidget, type TurnstileWidgetHandle } from "./turnstile-widget";
+import { useCallback, useRef, useState, type FormEvent } from "react";
+
+const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_KEY as string | undefined;
 
 export const LoginForm = () => {
   const router = useRouter();
   const state = useAuthStore((s) => s.state);
   const setState = useAuthStore((s) => s.setState);
   const providerLogin = useAuthStore((s) => s.provider);
+  const captchaTokenRef = useRef<string | null>(null);
+  const captchaRef = useRef<TurnstileWidgetHandle>(null);
+  const [hasCaptchaToken, setHasCaptchaToken] = useState(false);
+  const handleCaptchaToken = useCallback((token: string) => {
+    captchaTokenRef.current = token;
+    setHasCaptchaToken(true);
+  }, []);
+  const clearCaptchaToken = useCallback(() => {
+    captchaTokenRef.current = null;
+    setHasCaptchaToken(false);
+  }, []);
 
   const form = useForm<z.infer<typeof LoginSchema>>({
     resolver: zodResolver(LoginSchema),
@@ -35,46 +50,49 @@ export const LoginForm = () => {
   });
 
   const onSubmit = async (values: z.infer<typeof LoginSchema>) => {
-    if (state === "login") {
-      const { error } = await authClient.signIn.email({
-        email: values.email,
-        password: values.password,
-        fetchOptions: {
-          onSuccess: () => {
-            setState("login");
-            router.push("/profiles");
-            toast.success("Welcome To Notflox");
-          },
-        },
-      });
+    const captchaToken = captchaTokenRef.current;
+    if (!captchaToken) return;
 
-      if (error) {
-        form.setError("root", { message: error.message });
-      }
-    } else {
-      const { error } = await authClient.signUp.email({
-        email: values.email,
-        password: values.password,
-        name: values.username || "",
-        fetchOptions: {
-          onSuccess: () => {
-            setState("login");
-            router.push("/profiles");
-            toast.success("Welcome To Notflox");
-          },
-        },
-      });
+    const fetchOptions = {
+      headers: { "x-captcha-response": captchaToken },
+      onSuccess: () => {
+        setState("login");
+        router.push("/profiles");
+        toast.success("Welcome To Notflox");
+      },
+    };
 
-      if (error) {
-        form.setError("root", { message: error.message });
+    try {
+      const response =
+        state === "register"
+          ? await authClient.signUp.email({
+              email: values.email,
+              password: values.password,
+              name: values.username || "",
+              fetchOptions,
+            })
+          : await authClient.signIn.email({
+              email: values.email,
+              password: values.password,
+              fetchOptions,
+            });
+
+      if (response.error) {
+        form.setError("root", { message: response.error.message });
       }
+    } finally {
+      clearCaptchaToken();
+      captchaRef.current?.reset();
     }
   };
+
+  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) =>
+    form.handleSubmit(onSubmit)(event);
 
   return (
     <div>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+        <form onSubmit={handleFormSubmit} className="space-y-5">
           <div className="space-y-4">
             {state === "register" && (
               <FormField
@@ -140,7 +158,9 @@ export const LoginForm = () => {
                         "min-h-12 rounded-lg bg-background/70 px-4",
                         form.getFieldState("password").invalid && "border-destructive",
                       )}
-                      autoComplete={state === "login" ? "current-password" : "new-password"}
+                      autoComplete={
+                        state === "login" ? "current-password" : "new-password"
+                      }
                       disabled={form.formState.isSubmitting}
                       placeholder="Password"
                       type="password"
@@ -151,13 +171,23 @@ export const LoginForm = () => {
               )}
             />
           </div>
+          <TurnstileWidget
+            key={state}
+            ref={captchaRef}
+            siteKey={siteKey!}
+            action="auth"
+            onVerify={handleCaptchaToken}
+            onClear={clearCaptchaToken}
+          />
           <FormError message={form.formState.errors.root?.message} />
           {/* {!authState && (
             <FormError message="registration currently disabled" />
           )} */}
           <Button
             data-umami-event="Signin button"
-            disabled={form.formState.isSubmitting || providerLogin !== null}
+            disabled={
+              form.formState.isSubmitting || providerLogin !== null || !hasCaptchaToken
+            }
             type="submit"
             className={cn(
               "min-h-12 w-full rounded-lg font-semibold tracking-wide focus-visible:bg-primary/90",

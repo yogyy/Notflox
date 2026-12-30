@@ -2,8 +2,17 @@ import { db } from "@/db";
 import * as schema from "@/db/schema/auth-schema";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { captcha } from "better-auth/plugins";
 
 export const auth = betterAuth({
+  plugins: [
+    captcha({
+      provider: "cloudflare-turnstile",
+      secretKey: process.env.TURNSTILE_SECRET!,
+      expectedAction: "auth",
+      allowedHostnames: [new URL(process.env.BETTER_AUTH_URL!).hostname],
+    }),
+  ],
   advanced: {
     cookiePrefix: "notflox-app",
   },
