@@ -14,6 +14,7 @@ const nextConfig = {
     ],
     deviceSizes: [1080, 1920],
   },
+  // allowedDevOrigins: ["192.168.1.5"],
   async rewrites() {
     return [
       {
@@ -24,4 +25,4 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;
