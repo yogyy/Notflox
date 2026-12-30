@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "@/styles/globals.css";
 import "@/styles/nprogress.css";
@@ -9,13 +9,27 @@ const themeScript = `(function(){try{var k="notflox-theme";var t=localStorage.ge
 
 export const metadata: Metadata = createMetadata();
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFF8F8" },
+    { media: "(prefers-color-scheme: dark)", color: "#1F0609" },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {process.env.NODE_ENV === "development" && (
-          <script async src="https://unpkg.com/react-scan/dist/auto.global.js" />
+          <Script
+            src="//unpkg.com/react-scan/dist/auto.global.js"
+            crossOrigin="anonymous"
+            strategy="beforeInteractive"
+          />
         )}
       </head>
       <body>
