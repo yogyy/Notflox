@@ -1,7 +1,7 @@
-import { createMiddleware } from "hono/factory";
 import { auth } from "../auth";
+import { defineMiddleware } from "hono/handler";
 
-const authMiddleware = createMiddleware(async (c, next) => {
+const authMiddleware = defineMiddleware(async (c, next) => {
   const session = await auth.api.getSession({ headers: c.req.raw.headers });
 
   if (!session) {
