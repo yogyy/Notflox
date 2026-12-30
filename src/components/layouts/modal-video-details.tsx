@@ -3,19 +3,18 @@
 import React from "react";
 import { Movie } from "~/types/tmdb-type";
 import { tanggal } from "@/lib/get-date";
-import { StarIcon, XIcon } from "../icons/general";
+import { StarIcon } from "../icons/general";
 
 interface ModalVidDetailsProps {
   movie: Movie | undefined;
-  closeModal: () => void;
   loading: boolean;
 }
 
-export const ModalVidDetails = ({ movie, closeModal, loading }: ModalVidDetailsProps) => {
+export const ModalVidDetails = ({ movie, loading }: ModalVidDetailsProps) => {
   return (
-    <div className="flex space-x-16 rounded-b-md px-8 py-8">
+    <div className="rounded-b-md px-4 py-5 sm:px-8 sm:py-8">
       {loading ? (
-        <div className="relative flex w-full flex-col space-y-6">
+        <div className="relative flex w-full flex-col gap-6">
           <div className="h-5 w-1/3 animate-pulse rounded-sm bg-muted" />
           <div className="h-3.5 w-1/6 animate-pulse rounded-sm bg-chart-4" />
           <div className="flex flex-col gap-y-4">
@@ -26,19 +25,9 @@ export const ModalVidDetails = ({ movie, closeModal, loading }: ModalVidDetailsP
           <div className="h-4 w-3/5 animate-pulse rounded-sm bg-muted" />
         </div>
       ) : (
-        <div className="w-full space-y-6 text-lg">
-          <div className="relative flex">
-            <h1 className="text-xl font-bold">{movie?.title || movie?.name}</h1>
-            <button
-              title="close"
-              onClick={closeModal}
-              type="button"
-              className="absolute -top-6 right-0 grid h-8 w-8 place-content-center rounded-full bg-secondary text-secondary-foreground hover:bg-accent"
-            >
-              <XIcon />
-            </button>
-          </div>
-          <div className="flex items-center space-x-2 text-sm">
+        <div className="flex w-full flex-col gap-4 text-base sm:gap-6 sm:text-lg">
+          <h1 className="text-lg font-bold sm:text-xl">{movie?.title || movie?.name}</h1>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
             <p
               className="inline-flex items-center justify-center gap-1 text-sm font-semibold text-chart-4"
               title="average vote"
@@ -57,8 +46,8 @@ export const ModalVidDetails = ({ movie, closeModal, loading }: ModalVidDetailsP
               HD
             </div>
           </div>
-          <div className="flex flex-col-reverse justify-between gap-x-10 gap-y-4 font-light">
-            <p className="w-5/6 text-muted-foreground">
+          <div className="flex flex-col justify-between gap-x-10 gap-y-4 font-light sm:flex-row">
+            <p className="w-full text-muted-foreground sm:w-5/6">
               {movie?.overview}{" "}
               {!movie?.overview && (
                 <>
@@ -68,7 +57,7 @@ export const ModalVidDetails = ({ movie, closeModal, loading }: ModalVidDetailsP
                 </>
               )}
             </p>
-            <div className="flex flex-col space-y-3 text-sm">
+            <div className="flex shrink-0 flex-col gap-3 text-sm">
               <div>
                 <p>
                   Genres :&nbsp;

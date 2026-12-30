@@ -2,16 +2,22 @@
 
 import React from "react";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
-import { fetcher } from "@/lib/utils";
+import { cn, fetcher } from "@/lib/utils";
 import { Movie } from "~/types/tmdb-type";
 import { NextImage } from "../next-image";
 import ReactPlayer from "react-player/youtube";
 import { useQuery } from "@tanstack/react-query";
 import { baseUrl, imgUrl } from "~/constants/movie";
 import { ModalVidDetails } from "./modal-video-details";
-import { Dialog, Transition } from "@headlessui/react";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { useModalStore } from "@/store/modal-store";
+import { XIcon } from "../icons/general";
 
 const ModalVid = ({ showDetail }: { showDetail?: boolean }) => {
   const showModal = useModalStore((state) => state.showModal);
@@ -42,95 +48,75 @@ const ModalVid = ({ showDetail }: { showDetail?: boolean }) => {
       const index = data.videos.results.findIndex(
         (element) => element.type === "Trailer",
       );
+      const trailerKey = data.videos.results[index]?.key ?? "";
       // oxlint-disable-next-line react/set-state-in-effect
-      setTrailer(data.videos?.results[index]?.key ?? "");
-      if (!data.videos?.results[index]?.key) {
-        setVideoError(true);
+      setTrailer(trailerKey);
+      setVideoError(!trailerKey);
+      if (!trailerKey) {
         toast.error("Error", { description: "Trailer not available" });
       }
     }
   }, [data]);
 
+  const title = movie?.title || movie?.name || "Trailer";
+
   return (
-    <>
-      <Transition appear show={showModal} as={React.Fragment}>
-        <Dialog as="div" className="relative z-30" onClose={handleClose}>
-          <Transition.Child
-            as={React.Fragment}
-            enter="ease-out duration-300"
-            enterFrom="opacity-0"
-            enterTo="opacity-100"
-            leave="ease-in duration-200"
-            leaveFrom="opacity-100"
-            leaveTo="opacity-0"
-          >
-            <div className="fixed inset-0 bg-black/60" />
-          </Transition.Child>
-          <div
-            className={cn(
-              "fixed inset-0 scrollbar-hide overflow-x-hidden overflow-y-scroll rounded-md",
-              !showDetail && "",
-            )}
-          >
-            <div className="flex min-h-full items-start justify-center text-center">
-              <Transition.Child
-                as={React.Fragment}
-                enter="ease-out duration-300"
-                enterFrom="opacity-0 scale-95"
-                enterTo="opacity-100 scale-100"
-                leave="ease-in duration-200"
-                leaveFrom="opacity-100 scale-100"
-                leaveTo="opacity-0 scale-95"
-              >
-                <Dialog.Panel
-                  className={cn(
-                    "absolute top-[15%] w-[64rem] max-w-5xl transform rounded-2xl bg-background/95 text-left align-middle text-foreground shadow-xl transition-all",
-                    !showDetail && "rounded-none",
-                  )}
-                >
-                  <div className="text-lg font-medium">
-                    <button type="button" className="sr-only" onClick={handleClose}>
-                      close modal
-                    </button>
-                    <div className="relative aspect-video h-auto w-full max-w-5xl focus:outline-none">
-                      {trailer && !videoError ? (
-                        <ReactPlayer
-                          url={`https://www.youtube.com/watch?v=${trailer}`}
-                          width="100%"
-                          height="100%"
-                          controls
-                          style={{ background: "#121212" }}
-                          playing={true}
-                          volume={0.3}
-                          onError={() => {
-                            setVideoError(true);
-                          }}
-                        />
-                      ) : (
-                        <NextImage
-                          src={`${imgUrl}/w1280/${
-                            movie?.backdrop_path || movie?.poster_path
-                          }`}
-                          className="rounded-t-sm md:rounded-t"
-                          alt={`${movie?.name || movie?.title} thumbnail`}
-                        />
-                      )}
-                    </div>
-                    {showDetail && (
-                      <ModalVidDetails
-                        loading={isLoading}
-                        movie={data}
-                        closeModal={handleClose}
-                      />
-                    )}
-                  </div>
-                </Dialog.Panel>
-              </Transition.Child>
-            </div>
+    <Dialog open={showModal} onOpenChange={(open) => !open && handleClose()}>
+      <DialogContent
+        showCloseButton={false}
+        className={cn(
+          "flex flex-col gap-0 overflow-hidden border-0 p-0",
+          "max-h-[calc(100dvh_-_2rem_-_env(safe-area-inset-top,0px)_-_env(safe-area-inset-bottom,0px))] rounded-2xl shadow-2xl ring-1 ring-foreground/10",
+          "sm:max-h-[calc(100dvh-2rem)] sm:max-w-5xl",
+          showDetail ? "bg-background/95" : "bg-black",
+        )}
+      >
+        <DialogTitle className="sr-only">{title}</DialogTitle>
+        <DialogDescription className="sr-only">
+          Watch the trailer for {title}.
+        </DialogDescription>
+
+        <DialogClose
+          className={cn(
+            "absolute top-3 right-3 z-20 grid size-10 touch-manipulation place-content-center rounded-full bg-black/60 text-white backdrop-blur-sm select-none [-webkit-tap-highlight-color:transparent]",
+            "transition-[background-color,transform] duration-150 ease-out hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none active:scale-95",
+          )}
+        >
+          <XIcon />
+          <span className="sr-only">Close trailer</span>
+        </DialogClose>
+
+        <div className="relative aspect-video w-full shrink-0 overflow-hidden bg-black">
+          {trailer && !videoError ? (
+            <ReactPlayer
+              url={`https://www.youtube.com/watch?v=${trailer}`}
+              width="100%"
+              height="100%"
+              controls
+              playsinline
+              style={{ background: "#121212" }}
+              playing
+              volume={0.3}
+              onError={() => {
+                setVideoError(true);
+              }}
+            />
+          ) : (
+            <NextImage
+              src={`${imgUrl}/w1280/${movie?.backdrop_path || movie?.poster_path}`}
+              className="object-cover"
+              alt={`${title} thumbnail`}
+            />
+          )}
+        </div>
+
+        {showDetail && (
+          <div className="scrollbar-hide min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <ModalVidDetails loading={isLoading} movie={data} />
           </div>
-        </Dialog>
-      </Transition>
-    </>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 };
 
