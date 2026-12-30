@@ -19,6 +19,8 @@ export default async function AuthPage() {
     redirect("/profiles");
   }
 
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_KEY?.trim() || null;
+
   return (
     <main className="auth-page relative min-h-svh w-full overflow-hidden">
       <Image
@@ -38,7 +40,7 @@ export default async function AuthPage() {
           </div>
         </header>
         <CardWrapper>
-          <LoginForm />
+          <LoginForm turnstileSiteKey={turnstileSiteKey} />
         </CardWrapper>
       </div>
     </main>

@@ -25,9 +25,7 @@ import { authClient } from "@/lib/auth-client";
 import { TurnstileWidget, type TurnstileWidgetHandle } from "./turnstile-widget";
 import { useCallback, useRef, useState, type FormEvent } from "react";
 
-const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_KEY as string | undefined;
-
-export const LoginForm = () => {
+export const LoginForm = ({ turnstileSiteKey }: { turnstileSiteKey: string | null }) => {
   const router = useRouter();
   const state = useAuthStore((s) => s.state);
   const setState = useAuthStore((s) => s.setState);
@@ -171,14 +169,18 @@ export const LoginForm = () => {
               )}
             />
           </div>
-          <TurnstileWidget
-            key={state}
-            ref={captchaRef}
-            siteKey={siteKey!}
-            action="auth"
-            onVerify={handleCaptchaToken}
-            onClear={clearCaptchaToken}
-          />
+          {turnstileSiteKey ? (
+            <TurnstileWidget
+              key={state}
+              ref={captchaRef}
+              siteKey={turnstileSiteKey}
+              action="auth"
+              onVerify={handleCaptchaToken}
+              onClear={clearCaptchaToken}
+            />
+          ) : (
+            <FormError message="Security check is not configured. Please try again later." />
+          )}
           <FormError message={form.formState.errors.root?.message} />
           {/* {!authState && (
             <FormError message="registration currently disabled" />
