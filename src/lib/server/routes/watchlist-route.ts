@@ -6,6 +6,21 @@ import { db } from "@/db";
 import { and, desc, eq } from "drizzle-orm";
 import { watchlist } from "@/db/schema/watchlist-schema";
 
+function isUniqueViolation(error: unknown): boolean {
+  if (typeof error !== "object" || error === null) return false;
+  if ("code" in error && error.code === "23505") return true;
+  if (
+    "cause" in error &&
+    typeof error.cause === "object" &&
+    error.cause !== null &&
+    "code" in error.cause &&
+    error.cause.code === "23505"
+  ) {
+    return true;
+  }
+  return false;
+}
+
 const watchlistRoutes = new Hono<{
   Variables: { user: User | null; session: Session | null };
 }>()
@@ -24,7 +39,8 @@ const watchlistRoutes = new Hono<{
       });
 
       return c.json({ watchlist: userWatchlists });
-    } catch {
+    } catch (error: unknown) {
+      console.error("Failed to fetch watchlist", { userId: user.id, error });
       return c.json({ error: "Internal server error" }, 500);
     }
   })
@@ -42,7 +58,13 @@ const watchlistRoutes = new Hono<{
       });
 
       return c.json({ in_list: Boolean(inList) }, 200);
-    } catch {
+    } catch (error: unknown) {
+      console.error("Failed to check watchlist item", {
+        userId: user.id,
+        type,
+        id,
+        error,
+      });
       return c.json({ error: "Internal server error" }, 500);
     }
   })
@@ -55,8 +77,6 @@ const watchlistRoutes = new Hono<{
       const body = c.req.valid("json");
       const user = c.get("user") as User;
 
-      console.log(body);
-
       try {
         await db.insert(watchlist).values({
           ...body,
@@ -66,8 +86,10 @@ const watchlistRoutes = new Hono<{
         });
 
         return c.json({ message: `${body.title} added to Watchlist` });
-      } catch (error: any) {
-        if (error.code === "23505") {
+      } catch (error: unknown) {
+        // Deliberately treat a unique-constraint conflict as a toggle so concurrent
+        // inserts atomically flip the watchlist state without a read-then-write race.
+        if (isUniqueViolation(error)) {
           await db
             .delete(watchlist)
             .where(
@@ -80,6 +102,12 @@ const watchlistRoutes = new Hono<{
 
           return c.json({ message: `${body.title} removed from Watchlist` }, 200);
         }
+        console.error("Failed to toggle watchlist item", {
+          userId: user.id,
+          type,
+          id,
+          error,
+        });
         return c.json({ error: "Internal server error" }, 500);
       }
     },
